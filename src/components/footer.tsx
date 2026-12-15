@@ -30,7 +30,7 @@ export function Footer() {
           <div className="grid gap-12 md:grid-cols-[1.2fr_1fr]">
             <div>
               <div className="flex flex-wrap items-center gap-5">
-                <Logo />
+                <Logo height={46} />
                 <span className="border-l border-line pl-5 text-sm leading-tight text-ink-soft">A trading name of<br />{site.legalName}</span>
               </div>
               <p className="mt-8 max-w-sm text-ink-soft">{site.tagline}</p>

@@ -151,7 +151,7 @@ export function Navbar() {
               )}
             >
               <div className="flex min-w-0 items-center gap-4 xl:gap-8">
-                <Link href="/" aria-label="SLB Technologies home" className="shrink-0"><Logo /></Link>
+                <Link href="/" aria-label="SLB Technologies home" className="shrink-0"><Logo height={40} className="h-9 sm:h-10" /></Link>
                 <nav className="hidden items-center lg:flex" aria-label="Primary" onPointerEnter={loadPanel} onFocus={loadPanel} onMouseLeave={() => setHover(null)}>
                   {order.map(({ key: k, label }) => (
                     <button

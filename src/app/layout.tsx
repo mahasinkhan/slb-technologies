@@ -56,6 +56,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     name: site.name,
     legalName: site.legalName,
     url: site.url,
+    logo: new URL("/brand/slb-mark-256.png", site.url).toString(),
     email: site.email,
     ...(contact.phone ? { telephone: intlPhone(contact.phone) } : {}),
     foundingDate: String(site.founded),
