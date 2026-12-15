@@ -9,7 +9,7 @@ export function Faq() {
   return (
     <section id="faq" className="py-20 md:py-28">
       <div className="container-x">
-        <Reveal><Eyebrow index="05" center className="mb-6">FAQ</Eyebrow></Reveal>
+        <Reveal><Eyebrow index="06" center className="mb-6">FAQ</Eyebrow></Reveal>
         <Reveal><h2 className="font-display text-center text-4xl md:text-[3.4rem]">Frequently asked questions</h2></Reveal>
         <div className="mx-auto mt-12 max-w-3xl space-y-4">
           {faqs.map((f, i) => (

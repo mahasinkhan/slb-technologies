@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 
-type Payload = { name?: string; email?: string; company?: string; budget?: string; message?: string; website?: string };
+type Payload = { name?: string; email?: string; company?: string; budget?: string; message?: string; website?: string; industry?: string };
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -22,7 +22,8 @@ export async function POST(req: Request) {
     return NextResponse.json({ ok: false, error: "Please add your name, a valid email and a short message." }, { status: 422 });
   }
 
-  const lines = [`Name: ${name}`, `Email: ${email}`, `Company: ${data.company ?? "-"}`, `Budget: ${data.budget ?? "-"}`, "", message];
+  const industry = (data.industry ?? "").trim().slice(0, 80);
+  const lines = [`Name: ${name}`, `Email: ${email}`, `Company: ${data.company ?? "-"}`, `Budget: ${data.budget ?? "-"}`, ...(industry ? [`Industry page: ${industry}`] : []), "", message];
 
   // Sends through Resend when RESEND_API_KEY and CONTACT_TO are set in .env.local.
   const key = process.env.RESEND_API_KEY;
@@ -35,7 +36,7 @@ export async function POST(req: Request) {
         from: process.env.CONTACT_FROM ?? "SLB Website <onboarding@resend.dev>",
         to: [to],
         reply_to: email,
-        subject: `New enquiry from ${name}`,
+        subject: industry ? `New enquiry from ${name} (${industry})` : `New enquiry from ${name}`,
         text: lines.join("\n"),
       }),
     });

@@ -11,7 +11,7 @@ export function Products() {
       <div className="container-x">
         <Reveal>
           <div className="hairline rounded-[2rem] bg-pearl p-6 shadow-soft md:p-10">
-            <Eyebrow index="03" className="mb-6">Products</Eyebrow>
+            <Eyebrow index="04" className="mb-6">Products</Eyebrow>
             <div className="grid gap-6 md:grid-cols-[1.4fr_1fr] md:items-start">
               <h2 className="font-display text-4xl leading-[1.08] md:text-[3.2rem]">Products we build, run and grow ourselves</h2>
               <p className="text-lg leading-relaxed text-ink-soft md:ml-auto md:max-w-sm">Running our own platforms keeps our engineering sharp and our advice practical.</p>

@@ -11,7 +11,8 @@ const budgets = ["Under \u00a35k", "\u00a35k - \u00a320k", "\u00a320k - \u00a350
 const field =
   "w-full rounded-xl border border-line bg-white px-4 py-3 text-[15px] text-ink placeholder:text-muted/70 transition-all outline-none focus:border-brand-300 focus:ring-4 focus:ring-mint/60";
 
-export function Contact() {
+// `industry` tags enquiries sent from an industry page, e.g. "Hotels & resorts".
+export function Contact({ industry }: { industry?: string } = {}) {
   const [state, setState] = useState<"idle" | "sending" | "sent" | "error">("idle");
   const [error, setError] = useState("");
   const [budget, setBudget] = useState(budgets[4]);
@@ -74,6 +75,7 @@ export function Contact() {
                   </fieldset>
                   <label className="grid gap-1.5 text-sm font-medium text-ink">Project details<textarea name="message" required minLength={10} rows={5} className={`${field} resize-none`} placeholder="What are you building, and when do you need it?" /></label>
                   <input name="website" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden />
+                  {industry && <input type="hidden" name="industry" value={industry} />}
                   {state === "error" && <p className="rounded-xl bg-red-50 px-4 py-3 text-sm text-red-700">{error}</p>}
                   <button type="submit" disabled={state === "sending"} className="group mt-2 inline-flex h-12 items-center justify-center gap-2 rounded-full btn-mint font-medium transition-all hover:-translate-y-0.5 disabled:opacity-70">
                     {state === "sending" ? <><Loader2 className="h-4 w-4 animate-spin" /> Sending</> : <>Send enquiry <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" /></>}

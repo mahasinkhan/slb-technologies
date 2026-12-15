@@ -72,7 +72,7 @@ export function Approach() {
   return (
     <section id="approach" className="py-20 md:py-28">
       <div className="container-x">
-        <SectionHeading index="04" label="How we work" title="From idea to live, and everything after" body={"SLB connects the design, engineering and checks that keep software dependable \u2014 from the first sketch to long after launch."} />
+        <SectionHeading index="05" label="How we work" title="From idea to live, and everything after" body={"SLB connects the design, engineering and checks that keep software dependable \u2014 from the first sketch to long after launch."} />
 
         <div className="mt-14 grid gap-8 md:grid-cols-2">
           <Reveal>

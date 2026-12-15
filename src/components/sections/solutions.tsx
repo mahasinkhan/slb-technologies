@@ -73,7 +73,7 @@ export function Solutions() {
   return (
     <section id="solutions" className="py-20 md:py-28">
       <div className="container-x">
-        <Reveal><Eyebrow index="02" center className="mb-8">Who we work with</Eyebrow></Reveal>
+        <Reveal><Eyebrow index="03" center className="mb-8">Who we work with</Eyebrow></Reveal>
         <Reveal className="flex justify-center">
           <div role="tablist" aria-label="Who we work with" className="hairline inline-flex flex-wrap justify-center gap-1 rounded-full bg-sage p-1.5 shadow-soft">
             {audiences.map((x, i) => (

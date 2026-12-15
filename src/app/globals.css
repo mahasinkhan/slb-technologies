@@ -169,6 +169,10 @@
   .hero-fade { animation: hero-fade 1s ease-out both; }
   .hero-slide-in { animation: hero-slide-in 1.1s var(--ease-out) both; }
   .hero-settle { animation: hero-settle 2.6s var(--ease-out) both; }
+
+  /* industry pages: example-conversation messages and filtered cards fade up in turn */
+  .demo-pop { animation: hero-fade-up 0.7s var(--ease-out) both; }
+  .ind-swap { animation: hero-fade-up 0.55s var(--ease-out) both; }
   @media (min-width: 768px) { .hero-aperture { animation: hero-aperture-md 1.4s cubic-bezier(0.76, 0, 0.24, 1) both; } }
 }
 
@@ -184,6 +188,15 @@
 .is-paused .anim, .is-paused .blob-a, .is-paused .blob-b, .is-paused .blob-c,
 .is-paused .animate-ping, .is-paused .animate-pulse, .is-paused .animate-bounce { animation-play-state: paused !important; }
 
+/* /industries: CSS-only group filters (radio buttons). Unlayered so they win over utility classes. */
+.ind-chip:has(input:checked) { background: var(--color-ink); color: #fff; }
+.ind-chip:has(input:checked) .ind-count { background: rgb(255 255 255 / 0.2); color: #fff; }
+.ind-chip:has(input:focus-visible) { outline: 2px solid var(--color-brand-400); outline-offset: 2px; }
+.ind-filter:has(input[value="health"]:checked) li[data-group]:not([data-group="health"]),
+.ind-filter:has(input[value="hospitality"]:checked) li[data-group]:not([data-group="hospitality"]),
+.ind-filter:has(input[value="property"]:checked) li[data-group]:not([data-group="property"]),
+.ind-filter:has(input[value="services"]:checked) li[data-group]:not([data-group="services"]) { display: none; }
+
 /* Phones: keep the colour drift (opacity only) and skip the blob movement and grain */
 @media (max-width: 767px) {
   .blob-a { animation: tint-a 16s ease-in-out infinite; }
@@ -193,6 +206,6 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; animation-delay: 0s !important; transition-duration: 0.01ms !important; transition-delay: 0s !important; }
   .reveal { opacity: 1; transform: none; }
 }

@@ -105,7 +105,7 @@ export const faqs = [
   },
   {
     q: "Who do you work with?",
-    a: "Founders turning an idea into a product, companies adding AI to systems they already run, and education and training providers who need learning or assessment platforms.",
+    a: "Founders turning an idea into a product, companies adding AI to systems they already run, and education and training providers. By sector, we work across healthcare and life sciences, hotels, travel and restaurants, food and drink, real estate and construction, manufacturing and logistics, financial and professional services, retail, education and automotive. See the Industries page for what we build in each.",
   },
   {
     q: "How is SLB related to SL Brothers Ltd?",
