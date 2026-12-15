@@ -163,7 +163,7 @@ export function Hero() {
 
         {/* content */}
         <motion.div style={{ y: contentY, opacity: contentFade }} className="relative z-10 flex h-full flex-col">
-          <div className="hero-inner flex flex-1 flex-col pt-[96px] pb-6 md:pt-[108px] md:pb-9">
+          <div className="hero-inner flex flex-1 flex-col pt-[104px] pb-6 md:pt-[clamp(108px,14svh,124px)] md:pb-9">
             <div className="hero-fade flex items-center justify-between font-mono text-[10.5px] tracking-[0.18em] text-ink/60 uppercase md:text-[11px]" style={d(0.5)}>
               <span className="flex items-center gap-2.5">
                 <span className="h-1.5 w-1.5 rounded-full bg-brand-400 shadow-[0_0_0_3px_rgb(51_207_137/0.22)]" />

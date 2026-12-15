@@ -12,7 +12,7 @@ const ease = [0.22, 1, 0.36, 1] as const;
 // sixteen icons are not part of the first download on any page.
 export function IndustriesPanel({ onPick }: { onPick: () => void }) {
   return (
-    <div className="container-x pt-3 pb-7">
+    <div className="px-6 pt-5 pb-6 xl:px-8">
       <div className="grid grid-cols-4 gap-6 xl:gap-10">
         {industriesByGroup.map((g, gi) => (
           <motion.div key={g.key} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.4, delay: gi * 0.05, ease }}>
