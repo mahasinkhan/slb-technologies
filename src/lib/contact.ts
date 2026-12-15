@@ -6,7 +6,7 @@ import { site } from "./content";
 //   whatsapp: true adds a "WhatsApp us" button that opens a chat with the same number.
 export const contact = {
   email: site.email,
-  phone: "",
+  phone: "+44 7405 005823",
   whatsapp: true,
 };
 
