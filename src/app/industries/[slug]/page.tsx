@@ -91,7 +91,7 @@ export default async function IndustryPage({ params }: Props) {
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
 
         {/* Hero: copy on the left, an example conversation on the right */}
-        <section className="relative overflow-hidden pt-28 pb-14 md:pt-36 md:pb-20">
+        <section className="relative overflow-hidden pt-[calc(var(--topbar-h)+7rem)] pb-14 md:pt-[calc(var(--topbar-h)+9rem)] md:pb-20">
           <div aria-hidden className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(60%_55%_at_88%_0%,#e1f4ec_0%,transparent_70%),radial-gradient(45%_40%_at_0%_12%,#eef7fb_0%,transparent_70%)]" />
           <div className="container-x grid items-center gap-12 lg:grid-cols-[1.05fr_1fr] lg:gap-16">
             <div className="min-w-0">

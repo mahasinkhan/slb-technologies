@@ -21,18 +21,6 @@ function Line({ children, delay, className }: { children: React.ReactNode; delay
 }
 
 /* Live London time, rendered after mount so server and client markup match */
-function LondonClock() {
-  const [t, setT] = useState("");
-  useEffect(() => {
-    const fmt = new Intl.DateTimeFormat("en-GB", { hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false, timeZone: "Europe/London" });
-    const tick = () => setT(fmt.format(new Date()));
-    tick();
-    const id = setInterval(tick, 1000);
-    return () => clearInterval(id);
-  }, []);
-  return <span className="tabular-nums">{t || "--:--:--"}</span>;
-}
-
 /* Moves its child with the mouse; bigger depth = moves more (desktop only) */
 function Depth({ mx, my, depth, className, children }: { mx: MotionValue<number>; my: MotionValue<number>; depth: number; className?: string; children: React.ReactNode }) {
   const x = useTransform(mx, (v) => v * depth);
@@ -124,7 +112,7 @@ export function Hero() {
   const contentFade = useTransform(scrollYProgress, [0, 0.55], [1, 0]);
 
   return (
-    <section ref={section} className="hero-shell relative h-[100svh] min-h-[640px] md:min-h-[680px]" aria-label="Introduction">
+    <section ref={section} className="hero-shell relative h-[100svh] min-h-[640px] pt-[calc(var(--topbar-h)+var(--inset))] md:min-h-[680px]" aria-label="Introduction">
       <motion.div
         ref={frame}
         style={{ scale: frameScale }}
@@ -181,7 +169,6 @@ export function Hero() {
                 <span className="h-1.5 w-1.5 rounded-full bg-brand-400 shadow-[0_0_0_3px_rgb(51_207_137/0.22)]" />
                 <span>AI agents &middot; Voice &middot; WhatsApp<span className="hidden sm:inline"> &middot; Software</span></span>
               </span>
-              <span className="hidden items-center gap-2 sm:flex">London <LondonClock /></span>
             </div>
 
             <div className="flex-1" />

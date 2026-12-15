@@ -2,6 +2,7 @@ import { Building2, MapPin, ShieldCheck } from "lucide-react";
 import { Logo } from "./logo";
 import { nav, site } from "@/lib/content";
 import { industriesByGroup, industryHref } from "@/lib/industries";
+import { contact, phoneHref, whatsappHref } from "@/lib/contact";
 
 const badges = [
   { icon: Building2, top: "Registered in", bottom: "England & Wales" },
@@ -51,7 +52,9 @@ export function Footer() {
                 <li><a href="/#services" className={linkClass}>AI Voice Agents</a></li>
                 <li><a href="/#services" className={linkClass}>WhatsApp Automation</a></li>
                 <li><a href="#contact" className={linkClass}>Contact</a></li>
-                <li><a href={`mailto:${site.email}`} className={linkClass}>Email us</a></li>
+                <li><a href={`mailto:${contact.email}`} className={linkClass}>Email us</a></li>
+                {phoneHref && <li><a href={phoneHref} className={linkClass}>Call us</a></li>}
+                {whatsappHref && <li><a href={whatsappHref} target="_blank" rel="noreferrer" className={linkClass}>WhatsApp us</a></li>}
               </ul>
             </div>
           </div>

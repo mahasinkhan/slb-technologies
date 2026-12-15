@@ -34,7 +34,7 @@ export default function IndustriesPage() {
     <>
       <Navbar />
       <main id="top">
-        <section className="relative overflow-hidden pt-28 pb-10 md:pt-36 md:pb-14">
+        <section className="relative overflow-hidden pt-[calc(var(--topbar-h)+7rem)] pb-10 md:pt-[calc(var(--topbar-h)+9rem)] md:pb-14">
           <div aria-hidden className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(60%_55%_at_88%_0%,#e1f4ec_0%,transparent_70%),radial-gradient(45%_40%_at_0%_12%,#eef7fb_0%,transparent_70%)]" />
           <div className="container-x">
             <nav aria-label="Breadcrumb" className="hero-fade flex items-center gap-1.5 text-[13px] text-muted">

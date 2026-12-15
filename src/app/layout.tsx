@@ -3,6 +3,7 @@ import localFont from "next/font/local";
 import { SmoothScroll } from "@/components/smooth-scroll";
 import { PageTint } from "@/components/page-tint";
 import { site } from "@/lib/content";
+import { contact, intlPhone } from "@/lib/contact";
 import "./globals.css";
 
 // Self-hosted, subset fonts (Latin only, only the weights the site uses).
@@ -56,6 +57,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     legalName: site.legalName,
     url: site.url,
     email: site.email,
+    ...(contact.phone ? { telephone: intlPhone(contact.phone) } : {}),
     foundingDate: String(site.founded),
     address: { "@type": "PostalAddress", streetAddress: "167-169 Great Portland Street, 5th Floor", addressLocality: "London", postalCode: "W1W 5PF", addressCountry: "GB" },
   };

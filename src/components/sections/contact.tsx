@@ -2,8 +2,9 @@
 
 import { useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import { ArrowRight, CheckCircle2, Loader2, Mail, MapPin } from "lucide-react";
+import { ArrowRight, CheckCircle2, Loader2, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
 import { site } from "@/lib/content";
+import { contact, phoneHref, whatsappHref } from "@/lib/contact";
 import { Reveal } from "@/components/ui/reveal";
 
 const budgets = ["Under \u00a35k", "\u00a35k - \u00a320k", "\u00a320k - \u00a350k", "\u00a350k+", "Not sure yet"];
@@ -43,6 +44,8 @@ export function Contact({ industry }: { industry?: string } = {}) {
           <p className="mt-5 max-w-md text-lg leading-relaxed text-ink-soft">Tell us what you are working on. We reply to every enquiry within one working day.</p>
           <ul className="mt-10 space-y-4 text-ink-soft">
             <li className="flex items-start gap-3"><Mail className="mt-0.5 h-5 w-5 text-brand-600" /><a href={`mailto:${site.email}`} className="hover:text-brand-700">{site.email}</a></li>
+            {phoneHref && <li className="flex items-start gap-3"><Phone className="mt-0.5 h-5 w-5 text-brand-600" /><a href={phoneHref} className="hover:text-brand-700">{contact.phone}</a></li>}
+            {whatsappHref && <li className="flex items-start gap-3"><MessageCircle className="mt-0.5 h-5 w-5 text-brand-600" /><a href={whatsappHref} target="_blank" rel="noreferrer" className="hover:text-brand-700">Chat with us on WhatsApp</a></li>}
             <li className="flex items-start gap-3"><MapPin className="mt-0.5 h-5 w-5 text-brand-600" /><span>{site.address}</span></li>
           </ul>
         </Reveal>

@@ -5,8 +5,10 @@ import dynamic from "next/dynamic";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "motion/react";
-import { ArrowUpRight, ChevronDown, Menu, X } from "lucide-react";
+import { ArrowUpRight, ChevronDown, Mail, Menu, MessageCircle, Phone, X } from "lucide-react";
 import { Logo } from "./logo";
+import { TopBar } from "./top-bar";
+import { contact, phoneHref, whatsappHref } from "@/lib/contact";
 import { Aurora } from "./ui/aurora";
 import { industries } from "@/lib/industries";
 import { cn } from "@/lib/utils";
@@ -89,12 +91,18 @@ export function Navbar() {
     return () => { window.removeEventListener("scroll", onScroll); window.removeEventListener("keydown", onKey); };
   }, []);
 
+  // While the phone menu is open, the page behind it does not scroll
+  useEffect(() => {
+    document.documentElement.style.overflow = mobile ? "hidden" : "";
+    return () => { document.documentElement.style.overflow = ""; };
+  }, [mobile]);
+
   // Close any open menu after navigating to another page
   useEffect(() => { setMenu(null); setMobile(false); }, [pathname]);
 
   const openMenu = (k: MenuKey) => { if (timer.current) clearTimeout(timer.current); setMenu(k); };
   const closeSoon = () => { timer.current = setTimeout(() => setMenu(null), 140); };
-  const solid = scrolled || menu !== null;
+  const solid = scrolled || menu !== null || mobile;
 
   return (
     <>
@@ -102,9 +110,13 @@ export function Navbar() {
         {menu && (
           <motion.div key="veil" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.3 }} onClick={() => setMenu(null)} className="fixed inset-0 z-40 bg-ink/15 backdrop-blur-md" />
         )}
+        {mobile && (
+          <motion.div key="mobile-veil" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.25 }} onClick={() => setMobile(false)} className="fixed inset-0 z-40 bg-ink/25 lg:hidden" />
+        )}
       </AnimatePresence>
 
-      <header className={cn("fixed inset-x-0 top-0 z-50 transition-colors duration-500", solid ? "bg-white md:bg-white/80 md:backdrop-blur-xl" : "bg-transparent", scrolled && !menu && "border-b border-line/70")} onMouseLeave={closeSoon}>
+      <header className={cn("fixed inset-x-0 top-0 z-50 transition-[translate,background-color,border-color] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]", scrolled && "-translate-y-(--topbar-h)", solid ? "bg-white md:bg-white/80 md:backdrop-blur-xl" : "bg-transparent", scrolled && !menu && "border-b border-line/70")} onMouseLeave={closeSoon}>
+        <TopBar hidden={scrolled} />
         <div className="container-x flex h-[72px] items-center justify-between">
           <div className="flex min-w-0 items-center gap-6 xl:gap-10">
             <Link href="/" aria-label="SLB Technologies home"><Logo /></Link>
@@ -165,8 +177,8 @@ export function Navbar() {
 
         <AnimatePresence>
           {mobile && (
-            <motion.nav initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }} className="overflow-hidden border-t border-line bg-white lg:hidden" aria-label="Mobile">
-              <div className="container-x py-2">
+            <motion.nav initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }} className="overflow-hidden rounded-b-[1.75rem] border-t border-line bg-white shadow-lift lg:hidden" aria-label="Mobile">
+              <div className="container-x max-h-[calc(100svh-var(--topbar-h)-72px)] overflow-y-auto overscroll-contain py-2">
                 {mobileLinks.map((item) =>
                   item.href.includes("#") ? (
                     <a key={item.label} href={item.href} onClick={() => setMobile(false)} className="block border-b border-line/70 py-4 text-[17px] text-ink last:border-0">{item.label}</a>
@@ -177,6 +189,21 @@ export function Navbar() {
                     </Link>
                   ),
                 )}
+                <div className="flex gap-2 pt-4 pb-5">
+                  {phoneHref && (
+                    <a href={phoneHref} className="btn-pearl flex flex-1 flex-col items-center gap-1.5 rounded-2xl py-3 text-[13px] text-ink">
+                      <Phone className="h-4 w-4 text-brand-700" strokeWidth={1.8} />Call
+                    </a>
+                  )}
+                  {whatsappHref && (
+                    <a href={whatsappHref} target="_blank" rel="noreferrer" className="btn-pearl flex flex-1 flex-col items-center gap-1.5 rounded-2xl py-3 text-[13px] text-ink">
+                      <MessageCircle className="h-4 w-4 text-brand-700" strokeWidth={1.8} />WhatsApp
+                    </a>
+                  )}
+                  <a href={`mailto:${contact.email}`} className="btn-pearl flex flex-1 flex-col items-center gap-1.5 rounded-2xl py-3 text-[13px] text-ink">
+                    <Mail className="h-4 w-4 text-brand-700" strokeWidth={1.8} />Email
+                  </a>
+                </div>
               </div>
             </motion.nav>
           )}

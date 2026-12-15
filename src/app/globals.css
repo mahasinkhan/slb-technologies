@@ -58,6 +58,8 @@
 @keyframes orbit { to { transform: rotate(360deg); } }
 @keyframes orbit-rev { to { transform: rotate(-360deg); } }
 @keyframes scroll-cue { from { transform: translateX(-100%); } to { transform: translateX(200%); } }
+/* top bar: three short lines shown in turn (4 items: the first repeats so the loop is seamless) */
+@keyframes promise-cycle { 0%, 28% { transform: translateY(0); } 33%, 61% { transform: translateY(-25%); } 66%, 94% { transform: translateY(-50%); } 100% { transform: translateY(-75%); } }
 @keyframes pop { 0% { transform: scale(0.6); opacity: 0; } 60% { transform: scale(1.06); opacity: 1; } 100% { transform: scale(1); opacity: 1; } }
 
 /* hero entrance (pure CSS, so it plays as soon as the page paints, before any JavaScript) */
@@ -68,8 +70,8 @@
 @keyframes hero-settle { from { transform: scale(1.2); } to { transform: scale(1.02); } }
 @keyframes hero-aperture-md { from { clip-path: inset(12% 9% 12% 9% round 44px); } to { clip-path: inset(0 0 0 0 round 36px); } }
 
-:root { --gutter: clamp(1.25rem, 6.25vw, 8rem); --inset: 8px; --ease-out: cubic-bezier(0.22, 1, 0.36, 1); }
-@media (min-width: 768px) { :root { --inset: 12px; } }
+:root { --gutter: clamp(1.25rem, 6.25vw, 8rem); --inset: 8px; --ease-out: cubic-bezier(0.22, 1, 0.36, 1); --topbar-h: 36px; }
+@media (min-width: 768px) { :root { --inset: 12px; --topbar-h: 40px; } }
 
 @layer base {
   html { -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; -webkit-tap-highlight-color: transparent; }
