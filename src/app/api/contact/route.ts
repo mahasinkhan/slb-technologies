@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 
-type Payload = { name?: string; email?: string; company?: string; budget?: string; message?: string; website?: string; industry?: string };
+type Payload = { name?: string; email?: string; company?: string; phone?: string; service?: string; message?: string; website?: string; industry?: string };
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -23,7 +23,17 @@ export async function POST(req: Request) {
   }
 
   const industry = (data.industry ?? "").trim().slice(0, 80);
-  const lines = [`Name: ${name}`, `Email: ${email}`, `Company: ${data.company ?? "-"}`, `Budget: ${data.budget ?? "-"}`, ...(industry ? [`Industry page: ${industry}`] : []), "", message];
+  const service = (data.service ?? "").trim().slice(0, 80);
+  const lines = [
+    `Name: ${name}`,
+    `Email: ${email}`,
+    `Company: ${(data.company ?? "").trim() || "-"}`,
+    `Phone: ${(data.phone ?? "").trim().slice(0, 40) || "-"}`,
+    `Service: ${service || "Not sure yet"}`,
+    ...(industry ? [`Industry page: ${industry}`] : []),
+    "",
+    message,
+  ];
 
   // Sends through Resend when RESEND_API_KEY and CONTACT_TO are set in .env.local.
   const key = process.env.RESEND_API_KEY;
@@ -36,7 +46,7 @@ export async function POST(req: Request) {
         from: process.env.CONTACT_FROM ?? "SLB Website <onboarding@resend.dev>",
         to: [to],
         reply_to: email,
-        subject: industry ? `New enquiry from ${name} (${industry})` : `New enquiry from ${name}`,
+        subject: `Consultation request from ${name}${service ? ` (${service})` : ""}`,
         text: lines.join("\n"),
       }),
     });
