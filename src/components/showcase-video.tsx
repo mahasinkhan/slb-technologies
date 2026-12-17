@@ -5,7 +5,8 @@ import { Pause, Play } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 // A muted, looping video shown at its own aspect ratio (width fills the column, height follows the file).
-// It only downloads and plays while on screen, and stays paused for people who ask for reduced motion.
+// A still poster (same name, .webp) shows at once; the video itself only downloads when it scrolls near the
+// screen, plays while visible, and stays paused for people who ask for reduced motion.
 // cover: fill a frame sized by the parent (object-cover), positioned with `focus`; otherwise keep the file's own ratio.
 export function ShowcaseVideo({ src, label, className, cover = false, focus = "50% 50%" }: { src: string; label: string; className?: string; cover?: boolean; focus?: string }) {
   const ref = useRef<HTMLVideoElement>(null);
@@ -19,7 +20,7 @@ export function ShowcaseVideo({ src, label, className, cover = false, focus = "5
     const io = new IntersectionObserver(([e]) => {
       if (e.isIntersecting && !reduce) v.play().then(() => setPlaying(true)).catch(() => setPlaying(false));
       else { v.pause(); setPlaying(false); }
-    }, { rootMargin: "120px" });
+    }, { rootMargin: "300px" });
     io.observe(v);
     return () => io.disconnect();
   }, []);
@@ -39,7 +40,8 @@ export function ShowcaseVideo({ src, label, className, cover = false, focus = "5
         muted
         loop
         playsInline
-        preload="metadata"
+        poster={src.replace(/\.mp4$/, ".webp")}
+        preload="none"
         aria-label={label}
         onLoadedMetadata={(e) => {
           const v = e.currentTarget;
