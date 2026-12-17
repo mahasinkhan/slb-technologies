@@ -24,7 +24,7 @@ export function IndustryDemo({ demo, audience, bare }: { demo: IndustryDetail["d
       <figure className="relative mx-auto max-w-[460px] bg-white p-5 shadow-[0_30px_60px_-30px_rgb(0_0_0/0.7)]">
         <figcaption className="flex items-center justify-between gap-3 border-b border-line pb-4">
           <span className="flex items-center gap-3">
-            <span className="flex h-10 w-10 items-center justify-center bg-brand text-white"><Icon className="h-[18px] w-[18px]" strokeWidth={1.8} /></span>
+            <span className="flex h-10 w-10 items-center justify-center icon-tile"><Icon className="h-[18px] w-[18px]" strokeWidth={1.8} /></span>
             <span className="leading-tight">
               <span className="block text-[14px] font-semibold text-ink">Your AI assistant</span>
               <span className="t-label-sm mt-0.5 block text-ink-soft">{meta.sub}</span>

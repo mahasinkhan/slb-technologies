@@ -25,7 +25,7 @@ export function Solutions() {
               <Reveal key={a.key} delay={i * 0.06} className="h-full">
                 <article className="bar-hover flex h-full flex-col bg-white p-[26px] md:p-9">
                   <div className="flex items-center justify-between">
-                    <span className="flex h-11 w-11 items-center justify-center bg-surface text-brand"><Icon className="h-5 w-5" strokeWidth={1.7} /></span>
+                    <span className="flex h-11 w-11 items-center justify-center icon-tile"><Icon className="h-5 w-5" strokeWidth={1.7} /></span>
                     <span className="t-label-sm text-ink-soft">{a.tab}</span>
                   </div>
                   <h3 className="mt-8 text-[26px] leading-tight font-medium tracking-[-0.02em] text-ink">{a.title}</h3>

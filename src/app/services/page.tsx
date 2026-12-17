@@ -84,7 +84,7 @@ export default function ServicesPage() {
                         </Link>
                         <div className="flex flex-1 flex-col p-[26px] md:p-8">
                           <div className="flex items-center gap-3">
-                            <span className="flex h-9 w-9 items-center justify-center bg-brand text-white"><I className="h-4 w-4" strokeWidth={1.8} /></span>
+                            <span className="flex h-9 w-9 items-center justify-center icon-tile"><I className="h-4 w-4" strokeWidth={1.8} /></span>
                             <h3 className="t-h3 text-ink">{s.name}</h3>
                           </div>
                           <p className="mt-4 text-[15.5px] leading-[26px] text-ink-soft">{s.intro}</p>

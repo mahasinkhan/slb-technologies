@@ -41,7 +41,7 @@ export default function SolutionsPage() {
                   <li key={s.slug}>
                     <Reveal delay={k * 0.06} className="h-full">
                       <Link href={solutionHref(s.slug)} className="group flex h-full flex-col border border-transparent bg-sage/60 p-7 transition-all duration-300 hover:border-line hover:bg-white hover:shadow-[0_18px_40px_-24px_rgb(6_60_40/0.35)] md:p-9">
-                        <span className="flex h-12 w-12 items-center justify-center bg-white text-brand transition-colors duration-300 group-hover:bg-brand group-hover:text-white"><Icon className="h-5 w-5" strokeWidth={1.7} /></span>
+                        <span className="flex h-12 w-12 items-center justify-center transition-colors duration-300 group-hover:icon-tile-hot icon-tile"><Icon className="h-5 w-5" strokeWidth={1.7} /></span>
                         <p className="mt-10 text-[24px] leading-snug font-semibold text-ink">{s.name}</p>
                         <p className="mt-2 text-[16px] leading-[1.5] text-ink-soft">{s.short}</p>
                         <p className="mt-8 text-[12px] font-semibold tracking-[0.08em] text-muted uppercase">Problems we solve</p>

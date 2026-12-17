@@ -114,7 +114,7 @@ function Capabilities({ s }: { s: Service }) {
         {s.capabilities.map((c, i) => (
           <Reveal key={c.title} delay={(i % 3) * 0.06} className="h-full">
             <div className="bar-hover group flex h-full flex-col bg-white p-[26px] transition-colors duration-300 hover:bg-surface md:p-8">
-              <span className="flex h-11 w-11 items-center justify-center bg-surface text-[13px] font-bold text-brand transition-colors duration-300 group-hover:bg-brand-deep group-hover:text-white">{String(i + 1).padStart(2, "0")}</span>
+              <span className="flex h-11 w-11 items-center justify-center text-[13px] font-bold transition-colors duration-300 group-hover:icon-tile-hot icon-tile">{String(i + 1).padStart(2, "0")}</span>
               <h3 className="mt-8 text-[19px] leading-snug font-semibold text-ink transition-colors duration-300 group-hover:text-brand">{c.title}</h3>
               <p className="mt-2 text-[15px] leading-[25px] text-ink-soft transition-colors duration-300">{c.body}</p>
             </div>
@@ -166,7 +166,7 @@ export default async function ServicePage({ params }: Props) {
           <div className="container-x relative grid items-center gap-12 lg:grid-cols-[1fr_1.05fr] lg:gap-16">
             <div className="min-w-0">
               <div className="a-fade-up flex items-center gap-3" style={d(0.05)}>
-                <span className="flex h-11 w-11 items-center justify-center bg-brand text-white"><Icon className="h-5 w-5" strokeWidth={1.8} /></span>
+                <span className="flex h-11 w-11 items-center justify-center icon-tile"><Icon className="h-5 w-5" strokeWidth={1.8} /></span>
                 <span className={cn("t-label", dark ? "text-white/70" : "text-ink-soft")}>{group?.label}</span>
               </div>
               <h1 className="mt-6 text-[clamp(2.3rem,4vw,3.6rem)] leading-[1.06] font-semibold tracking-[-0.025em]">
@@ -318,7 +318,7 @@ export default async function ServicePage({ params }: Props) {
                   <li key={r.slug}>
                     <Link href={serviceHref(r.slug)} className="bar-hover group flex h-full flex-col bg-white p-[26px] transition-colors hover:bg-surface">
                       <div className="flex items-start justify-between">
-                        <span className="flex h-11 w-11 items-center justify-center bg-surface text-brand transition-colors group-hover:bg-brand-deep group-hover:text-white"><RI className="h-5 w-5" strokeWidth={1.8} /></span>
+                        <span className="flex h-11 w-11 items-center justify-center transition-colors group-hover:icon-tile-hot icon-tile"><RI className="h-5 w-5" strokeWidth={1.8} /></span>
                         <ArrowUpRight className="h-5 w-5 text-ink/25 transition-colors group-hover:text-brand" />
                       </div>
                       <p className="mt-8 text-[20px] font-semibold text-ink transition-colors group-hover:text-brand">{r.name}</p>

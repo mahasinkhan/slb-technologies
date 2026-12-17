@@ -78,7 +78,7 @@ function ServicesPanel({ onPick }: { onPick: () => void }) {
                 return (
                   <li key={s.slug}>
                     <Link href={serviceHref(s.slug)} onClick={onPick} className="group flex items-start gap-3 border-b border-line py-3.5 transition-colors hover:text-brand">
-                      <span className="flex h-8 w-8 shrink-0 items-center justify-center bg-surface text-brand transition-colors group-hover:bg-brand-deep group-hover:text-white"><I className="h-4 w-4" strokeWidth={1.8} /></span>
+                      <span className="flex h-8 w-8 shrink-0 items-center justify-center transition-colors group-hover:icon-tile-hot icon-tile"><I className="h-4 w-4" strokeWidth={1.8} /></span>
                       <span className="min-w-0">
                         <span className="block text-[14.5px] leading-snug font-semibold">{s.name}</span>
                         <span className="t-body-sm block text-ink-soft">{s.short}</span>

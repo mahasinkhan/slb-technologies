@@ -97,7 +97,7 @@ export default async function IndustryPage({ params }: Props) {
               <div className="absolute inset-0 -z-10"><HeroArtwork kind={art} /></div>
               <div className="grid items-center gap-10 px-6 py-12 sm:px-10 md:px-16 md:py-16 lg:min-h-[600px] lg:grid-cols-[1.1fr_1fr] lg:gap-16 lg:px-20">
                 <div className="min-w-0">
-                  <span className="a-fade-up flex h-12 w-12 items-center justify-center bg-white text-brand ring-1 ring-line" style={d(0.05)}>
+                  <span className="a-fade-up flex h-12 w-12 items-center justify-center icon-tile" style={d(0.05)}>
                     <Icon className="h-5 w-5" strokeWidth={1.7} />
                   </span>
                   <h1 className="mt-7 text-[clamp(2.2rem,3.6vw,3.4rem)] leading-[1.15] font-bold tracking-[-0.01em]">
@@ -133,7 +133,7 @@ export default async function IndustryPage({ params }: Props) {
                   <li key={u.title}>
                     <Reveal delay={(k % 2) * 0.08} className="h-full">
                       <article className="flex h-full flex-col bg-[#e6f2ec] p-7 md:p-9">
-                        <span className="flex h-11 w-11 items-center justify-center bg-white text-brand"><S className="h-5 w-5" strokeWidth={1.7} /></span>
+                        <span className="flex h-11 w-11 items-center justify-center icon-tile"><S className="h-5 w-5" strokeWidth={1.7} /></span>
                         <h3 className="mt-7 text-[22px] leading-snug font-semibold text-[#121614]">{u.title}</h3>
                         <p className="mt-3 mb-8 text-[16px] leading-[1.6] text-ink-soft">{u.body}</p>
                         <Link href={serviceHref(serviceKeyToSlug[u.service])} className="group mt-auto flex items-center justify-between border-t border-[#e7e4dc] pt-4 text-[14px] font-medium text-[#121614]">

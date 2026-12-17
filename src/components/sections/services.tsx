@@ -31,7 +31,7 @@ export function Services() {
         <Reveal className="mt-8">
           <Link href={serviceHref(featured.slug)} className="group grid border border-line bg-surface text-ink lg:grid-cols-[1fr_1.15fr]">
             <div className="flex flex-col p-[26px] md:p-10">
-              <span className="t-label-sm flex items-center gap-3 text-brand"><span className="flex h-9 w-9 items-center justify-center bg-brand text-ink"><FI className="h-4 w-4" /></span>Featured service</span>
+              <span className="t-label-sm flex items-center gap-3 text-brand"><span className="flex h-9 w-9 items-center justify-center icon-tile"><FI className="h-4 w-4" /></span>Featured service</span>
               <h3 className="t-h1 mt-10">{featured.name}</h3>
               <p className="t-body-lg mt-4 max-w-md text-ink-soft">{featured.intro}</p>
               <span className="t-label mt-auto inline-flex items-center gap-2 pt-10 text-ink">Explore {featured.name} <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" /></span>
@@ -47,7 +47,7 @@ export function Services() {
               <Reveal key={s.slug} delay={(i % 4) * 0.05} className="h-full">
                 <Link href={serviceHref(s.slug)} className="bar-hover group flex h-full min-h-[250px] flex-col bg-white p-[26px] transition-colors duration-300 hover:bg-surface">
                   <div className="flex items-start justify-between">
-                    <span className="flex h-12 w-12 items-center justify-center bg-surface text-brand transition-colors duration-300 group-hover:bg-brand-deep group-hover:text-white"><I className="h-5 w-5" strokeWidth={1.7} /></span>
+                    <span className="flex h-12 w-12 items-center justify-center transition-colors duration-300 group-hover:icon-tile-hot icon-tile"><I className="h-5 w-5" strokeWidth={1.7} /></span>
                     <span className="text-[13px] font-bold text-ink/25 transition-colors">{String(i + 2).padStart(2, "0")}</span>
                   </div>
                   <h3 className="mt-auto pt-10 text-[19px] leading-snug font-semibold text-ink transition-colors duration-300 group-hover:text-brand">{s.name}</h3>

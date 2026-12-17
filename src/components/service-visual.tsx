@@ -15,7 +15,7 @@ function Window({ title, icon: Icon, right, children, className }: { title: stri
     <div className={cn("relative bg-white text-ink shadow-[0_30px_60px_-30px_rgb(0_0_0/0.7)]", className)}>
       <div className="flex items-center justify-between gap-3 border-b border-line px-4 py-3">
         <span className="flex min-w-0 items-center gap-2.5">
-          <span className="flex h-7 w-7 shrink-0 items-center justify-center bg-brand text-white"><Icon className="h-3.5 w-3.5" strokeWidth={2} /></span>
+          <span className="flex h-7 w-7 shrink-0 items-center justify-center icon-tile"><Icon className="h-3.5 w-3.5" strokeWidth={2} /></span>
           <span className="truncate text-[13px] font-semibold">{title}</span>
         </span>
         {right}

@@ -156,3 +156,15 @@
   background-clip: text;
   color: transparent;
 }
+
+/* Icon tiles: soft mint fading into a pale lime, green icon. A slightly richer mix on hover. */
+@utility icon-tile {
+  background: linear-gradient(135deg, #e8faf1 0%, #cdf0e0 55%, #eef5c6 100%);
+  color: #06744a;
+  box-shadow: inset 0 0 0 1px rgb(16 180 109 / 0.16);
+}
+@utility icon-tile-hot {
+  background: linear-gradient(135deg, #c9efdf 0%, #a9e6cc 50%, #e2f19a 100%);
+  color: #0b3d2a;
+  box-shadow: inset 0 0 0 1px rgb(16 180 109 / 0.3);
+}

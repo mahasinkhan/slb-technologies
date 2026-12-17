@@ -35,6 +35,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 const d = (s: number) => ({ animationDelay: `${s}s` });
+// Fill the row whatever the number of service cards
+const cols: Record<number, string> = { 3: "lg:grid-cols-3", 4: "lg:grid-cols-4", 5: "lg:grid-cols-3 xl:grid-cols-5" };
 const h2 = "text-[clamp(1.6rem,2.4vw,2.4rem)] leading-[1.2] font-bold tracking-[-0.01em] text-ink";
 
 export default async function SolutionPage({ params }: Props) {
@@ -78,7 +80,7 @@ export default async function SolutionPage({ params }: Props) {
               <div className="grid items-center gap-10 px-6 py-12 sm:px-10 md:px-16 md:py-16 lg:min-h-[600px] lg:grid-cols-[1.1fr_1fr] lg:gap-16 lg:px-20">
                 <div className="min-w-0">
                   <span className="a-fade-up inline-flex items-center gap-3 text-[14px] font-medium text-brand-deep" style={d(0.05)}>
-                    <span className="flex h-10 w-10 items-center justify-center bg-white text-brand ring-1 ring-line"><Icon className="h-5 w-5" strokeWidth={1.7} /></span>
+                    <span className="flex h-10 w-10 items-center justify-center icon-tile"><Icon className="h-5 w-5" strokeWidth={1.7} /></span>
                     For {s.name.toLowerCase()}
                   </span>
                   <h1 className="mt-7 text-[clamp(2.2rem,3.6vw,3.4rem)] leading-[1.15] font-bold tracking-[-0.01em]">
@@ -154,14 +156,14 @@ export default async function SolutionPage({ params }: Props) {
         <section className="pb-10 md:pb-14">
           <div className="container-wide">
             <h2 className={`${h2} px-1`}>What we build for you.</h2>
-            <ul className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 2xl:gap-4">
+            <ul className={`mt-6 grid gap-3 sm:grid-cols-2 2xl:gap-4 ${cols[offered.length] ?? "lg:grid-cols-3 xl:grid-cols-5"}`}>
               {offered.map((x, k) => {
                 const SI = servicePageIcons[x.icon];
                 return (
                   <li key={x.slug}>
                     <Reveal delay={k * 0.05} className="h-full">
                       <Link href={serviceHref(x.slug)} className="group flex h-full flex-col border border-transparent bg-sage/60 p-7 transition-all duration-300 hover:border-line hover:bg-white hover:shadow-[0_18px_40px_-24px_rgb(6_60_40/0.35)]">
-                        <span className="flex h-11 w-11 items-center justify-center bg-white text-brand transition-colors duration-300 group-hover:bg-brand group-hover:text-white"><SI className="h-5 w-5" strokeWidth={1.7} /></span>
+                        <span className="flex h-11 w-11 items-center justify-center transition-colors duration-300 group-hover:icon-tile-hot icon-tile"><SI className="h-5 w-5" strokeWidth={1.7} /></span>
                         <p className="mt-8 text-[19px] leading-snug font-semibold text-ink">{x.name}</p>
                         <p className="mt-2 mb-8 text-[15px] leading-[1.5] text-ink-soft">{x.short}</p>
                         <span className="mt-auto flex items-center justify-between border-t border-line pt-4 text-[14px] font-medium text-ink">
@@ -241,7 +243,7 @@ export default async function SolutionPage({ params }: Props) {
                 return (
                   <li key={o.slug}>
                     <Link href={solutionHref(o.slug)} className="group flex h-full items-center gap-6 border border-transparent bg-sage/60 p-7 transition-all duration-300 hover:border-line hover:bg-white">
-                      <span className="flex h-12 w-12 shrink-0 items-center justify-center bg-white text-brand transition-colors group-hover:bg-brand group-hover:text-white"><OI className="h-5 w-5" strokeWidth={1.7} /></span>
+                      <span className="flex h-12 w-12 shrink-0 items-center justify-center transition-colors group-hover:icon-tile-hot icon-tile"><OI className="h-5 w-5" strokeWidth={1.7} /></span>
                       <span className="min-w-0 flex-1">
                         <span className="block text-[20px] font-semibold text-ink">{o.name}</span>
                         <span className="mt-1 block text-[15px] text-ink-soft">{o.short}</span>
