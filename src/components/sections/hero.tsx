@@ -7,9 +7,10 @@ import "@/shaders/data-pixel-arc/data-pixel-arc.css";
 
 const d = (s: number) => ({ animationDelay: `${s}s` });
 
-// Home hero: the Data Pixel Arc (ThreeUI Predictive Arc collection, "data-pixel" variant, light mode)
-// behind a centred headline and two actions. The renderer files in src/shaders are byte-exact copies
-// of the verified source; only this host boundary is ours. `pnpm verify:shaders` checks the hashes.
+// Home hero: the Data Pixel Arc (ThreeUI Predictive Arc collection, "data-pixel" variant, dark mode as
+// configured) in a framed panel, with the copy in the dark space inside the arc. The renderer files in
+// src/shaders are byte-exact copies of the verified source; only this host boundary is ours.
+// `pnpm verify:shaders` checks the hashes.
 export function Hero() {
   // Hold the arc still for people who ask for reduced motion (speed 0 freezes its wave)
   const [speed, setSpeed] = useState(1);
@@ -22,26 +23,28 @@ export function Hero() {
   }, []);
 
   return (
-    <section className="under-header relative isolate flex min-h-[640px] flex-col overflow-hidden text-ink md:h-[100svh] md:min-h-[700px]" aria-label="Introduction">
-      <div className="a-fade absolute inset-0 -z-20" style={d(0.1)}>
-        <DataPixelArcCanvas mode="light" speed={speed} />
-      </div>
+    <section className="-mt-(--header-space) pt-[calc(var(--header-space)+6px)] pb-8 md:pb-10" aria-label="Introduction">
+      <div className="container-wide">
+        {/* Framed like the source demo: the arc runs exactly as authored, nothing laid over its glow */}
+        <div className="relative isolate flex min-h-[640px] flex-col overflow-hidden bg-[#030308] text-white md:h-[calc(100svh-var(--header-space)-2.5rem)] md:min-h-[680px]">
+          <div className="a-fade absolute inset-0 -z-10" style={d(0.1)}>
+            <DataPixelArcCanvas mode="dark" speed={speed} />
+          </div>
 
-      {/* Soft veil keeps the headline readable where the arc is brightest */}
-      <div aria-hidden className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_44%_32%_at_50%_50%,rgb(248_250_246/0.97)_0%,rgb(248_250_246/0.85)_45%,transparent_78%)]" />
-      <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 -z-10 h-32 bg-gradient-to-t from-white to-transparent" />
-
-      <div className="container-x relative flex flex-1 flex-col items-center justify-center py-16 text-center">
-        <h1 className="t-display max-w-5xl text-balance">
-          <span className="block overflow-hidden pb-[0.08em]"><span className="a-rise block" style={d(0.25)}>AI-powered software for the</span></span>
-          <span className="block overflow-hidden pb-[0.08em]"><span className="a-rise block" style={d(0.37)}><span className="text-brand">intelligent</span> enterprise.</span></span>
-        </h1>
-        <p className="a-fade-up t-body-lg mt-7 max-w-2xl text-ink-soft" style={d(0.55)}>
-          AI agents, voice and WhatsApp automation and the web and mobile software around them, designed, built and verified in one place.
-        </p>
-        <div className="a-fade-up mt-10 flex flex-wrap items-center justify-center gap-4" style={d(0.7)}>
-          <a href="/contact" className="btn btn-primary">Contact us <ArrowRight className="arrow h-4 w-4" /></a>
-          <a href="/services" className="btn btn-outline bg-white/70">Explore services <ArrowRight className="arrow h-4 w-4" /></a>
+          {/* Copy sits in the dark space inside the dome, below the brightest part of the arc */}
+          <div className="relative mt-auto flex flex-col items-center px-6 pb-12 text-center max-md:bg-[radial-gradient(ellipse_80%_60%_at_50%_55%,rgb(3_3_8/0.82),rgb(3_3_8/0.45)_60%,transparent_100%)] max-md:pt-10 md:pb-16">
+            <h1 className="max-w-4xl text-[clamp(2.1rem,4.4vw,4.1rem)] leading-[1.08] font-semibold tracking-[-0.025em] text-balance [text-shadow:0_2px_24px_rgb(3_3_8/0.9)]">
+              <span className="block overflow-hidden pb-[0.08em]"><span className="a-rise block" style={d(0.25)}>AI-powered software for the</span></span>
+              <span className="block overflow-hidden pb-[0.08em]"><span className="a-rise block" style={d(0.37)}><span className="text-[#7cf2a8]">intelligent</span> enterprise.</span></span>
+            </h1>
+            <p className="a-fade-up mt-5 max-w-xl text-[17px] leading-[1.6] text-white/75 [text-shadow:0_1px_16px_rgb(3_3_8/0.9)]" style={d(0.55)}>
+              AI agents, voice and WhatsApp automation and the web and mobile software around them, designed, built and verified in one place.
+            </p>
+            <div className="a-fade-up mt-8 flex flex-wrap items-center justify-center gap-3" style={d(0.7)}>
+              <a href="/contact" className="btn btn-primary">Contact us <ArrowRight className="arrow h-4 w-4" /></a>
+              <a href="/services" className="btn btn-outline-light">Explore services <ArrowRight className="arrow h-4 w-4" /></a>
+            </div>
+          </div>
         </div>
       </div>
     </section>
