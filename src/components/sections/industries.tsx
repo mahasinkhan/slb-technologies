@@ -1,52 +1,80 @@
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { industries, industryGroups, industryHref } from "@/lib/industries";
+import { industryDetails } from "@/lib/industry-details";
 import { industryIcons } from "@/components/industry-icon";
 import { Reveal } from "@/components/ui/reveal";
 import { SectionHeading } from "@/components/ui/section-heading";
+import { IndustryPreview, type PreviewData } from "./industry-preview";
 
-// Plain server-rendered list: every row is a normal link.
+const LIST_ID = "industry-list";
+
+// The list is plain server-rendered HTML (every row is a normal link). Only the desktop preview
+// panel beside it runs JavaScript.
 export function Industries() {
+  const previews: PreviewData = Object.fromEntries(
+    industries.map((i) => [
+      i.slug,
+      { intro: industryDetails[i.slug].intro, uses: industryDetails[i.slug].uses.slice(0, 3).map((u) => ({ title: u.title, service: u.service })) },
+    ]),
+  );
+
   return (
-    <section id="industries" className="bg-surface py-12 md:py-16">
+    <section id="industries" className="py-20 md:py-28">
       <div className="container-x">
         <SectionHeading
-          title={<>Built for the way <span className="text-brand">your industry</span> works.</>}
+          index="02"
+          label="Industries"
+          title={<>Built for the way <span className="text-soft-gradient pr-[0.05em] italic">your industry</span> works</>}
+          body="Sixteen industries and counting. The same proven AI building blocks, shaped around the systems, rules and customers of your sector."
         />
 
-        <div className="mt-8 grid gap-x-10 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
-          {industryGroups.map((g, gi) => (
-            <Reveal key={g.key} delay={gi * 0.06}>
-              <p className="t-label border-b-2 border-ink pb-3 text-ink">{g.label}</p>
-              <ul>
-                {industries.filter((i) => i.group === g.key).map((i) => {
-                  const I = industryIcons[i.icon];
-                  return (
-                    <li key={i.slug} className="border-b border-line">
-                      <a href={industryHref(i.slug)} className="group flex items-center gap-3 py-4 transition-colors hover:text-brand">
-                        <I className="h-[18px] w-[18px] shrink-0 text-ink-soft transition-colors group-hover:text-brand" strokeWidth={1.7} />
-                        <span className="min-w-0 flex-1">
-                          <span className="block text-[15px] leading-snug font-medium">{i.name}</span>
-                          <span className="t-body-sm block truncate text-ink-soft">{i.short}</span>
-                        </span>
-                        <ArrowUpRight className="h-4 w-4 shrink-0 text-ink/25 transition-all group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-brand" />
-                      </a>
-                    </li>
-                  );
-                })}
-              </ul>
-            </Reveal>
-          ))}
+        <div className="mt-14 grid gap-10 lg:grid-cols-[1.12fr_1fr] lg:gap-12 xl:gap-16">
+          <div id={LIST_ID} className="grid gap-x-8 gap-y-10 sm:grid-cols-2">
+            {industryGroups.map((g, gi) => (
+              <Reveal key={g.key} delay={(gi % 2) * 0.06}>
+                <p className="font-mono text-[11px] tracking-[0.18em] text-muted uppercase">{g.label}</p>
+                <ul className="mt-3 border-t border-line">
+                  {industries.filter((i) => i.group === g.key).map((i) => {
+                    const I = industryIcons[i.icon];
+                    return (
+                      <li key={i.slug} className="border-b border-line">
+                        <a
+                          href={industryHref(i.slug)}
+                          data-slug={i.slug}
+                          className="group -mx-3 flex items-center gap-3 rounded-xl px-3 py-3 transition-colors duration-300 hover:bg-white/70 lg:data-active:bg-white lg:data-active:shadow-soft"
+                        >
+                          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-sage text-brand-700 transition-colors duration-300 lg:group-data-active:bg-mint lg:group-data-active:text-brand-800">
+                            <I className="h-[17px] w-[17px]" strokeWidth={1.7} />
+                          </span>
+                          <span className="min-w-0 flex-1">
+                            <span className="block text-[15.5px] leading-snug text-ink">{i.name}</span>
+                            <span className="block truncate text-[13px] text-muted lg:hidden">{i.short}</span>
+                          </span>
+                          <ArrowUpRight className="h-4 w-4 shrink-0 text-ink/25 transition-all duration-300 group-hover:text-ink lg:group-data-active:translate-x-0.5 lg:group-data-active:-translate-y-0.5 lg:group-data-active:text-ink" />
+                        </a>
+                      </li>
+                    );
+                  })}
+                </ul>
+              </Reveal>
+            ))}
+          </div>
+
+          <div className="hidden lg:block">
+            <IndustryPreview previews={previews} listId={LIST_ID} />
+          </div>
         </div>
 
-        <Reveal className="mt-8">
-          <div className="flex flex-col gap-6 bg-surface px-[26px] py-8 text-ink sm:flex-row sm:items-center sm:justify-between md:px-10">
-            <div>
-              <p className="t-h3">Don&apos;t see your industry?</p>
-              <p className="mt-1 text-ink-soft">The same building blocks adapt to any sector.</p>
-            </div>
-            <div className="flex shrink-0 flex-wrap gap-3">
-              <a href="/contact" className="btn btn-outline">Talk to us</a>
-              <a href="/industries" className="btn btn-primary">All industries <ArrowRight className="arrow h-4 w-4" /></a>
+        <Reveal className="mt-12">
+          <div className="hairline flex flex-col gap-4 rounded-2xl bg-pearl px-6 py-5 shadow-soft sm:flex-row sm:items-center sm:justify-between">
+            <p className="text-[15px] text-ink-soft">
+              <span className="font-medium text-ink">Don&apos;t see your industry?</span> The same building blocks adapt to any sector.
+            </p>
+            <div className="flex shrink-0 items-center gap-6 text-[15px]">
+              <a href="#contact" className="link-underline text-ink-soft transition-colors hover:text-ink">Talk to us</a>
+              <a href="/industries" className="group inline-flex items-center gap-1.5 font-medium text-ink">
+                All industries <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5" />
+              </a>
             </div>
           </div>
         </Reveal>

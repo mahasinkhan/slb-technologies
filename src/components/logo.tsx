@@ -1,10 +1,10 @@
 import { cn } from "@/lib/utils";
 
 // SLB Technologies logo artwork (transparent, served from public/brand at three widths).
-// tone="light" turns the artwork white for dark backgrounds.
+// Pass the height you want; the width follows the artwork's proportions.
 const RATIO = 1713 / 457;
 
-export function Logo({ height = 40, className, tone = "dark" }: { height?: number; className?: string; tone?: "dark" | "light" }) {
+export function Logo({ height = 40, className }: { height?: number; className?: string }) {
   const width = Math.round(height * RATIO);
   return (
     // eslint-disable-next-line @next/next/no-img-element
@@ -16,7 +16,7 @@ export function Logo({ height = 40, className, tone = "dark" }: { height?: numbe
       height={height}
       alt="SLB Technologies"
       draggable={false}
-      className={cn("block h-auto max-w-full shrink-0 select-none", tone === "light" && "brightness-0 invert", className)}
+      className={cn("block h-auto max-w-full shrink-0 select-none", className)}
     />
   );
 }

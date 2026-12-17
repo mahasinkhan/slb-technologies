@@ -36,7 +36,7 @@ export const industryDetails: Record<string, IndustryDetail> = {
       { title: "Your team takes over", body: "Anything clinical goes to staff with a full summary." },
     ],
     care: [
-      "Built around the data-protection laws where you operate, such as GDPR, and your information-governance rules",
+      "Designed around UK GDPR and your information-governance rules",
       "No medical advice: clinical questions always reach a person",
       "Every call and message logged for review",
     ],

@@ -1,44 +1,54 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type PointerEvent as ReactPointerEvent } from "react";
 import dynamic from "next/dynamic";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "motion/react";
-import { ArrowRight, ArrowUpRight, ChevronDown, Menu, X } from "lucide-react";
+import { ArrowUpRight, ChevronDown, Mail, Menu, MessageCircle, Phone, X } from "lucide-react";
 import { Logo } from "./logo";
+import { TopBar } from "./top-bar";
 import { contact, phoneHref, whatsappHref } from "@/lib/contact";
+import { Aurora } from "./ui/aurora";
 import { industries } from "@/lib/industries";
-import { serviceHref, servicesByGroup } from "@/lib/services";
-import { servicePageIcons } from "./industry-icon";
 import { cn } from "@/lib/utils";
 
-type CardMenu = "solutions" | "products";
-type MenuKey = CardMenu | "services" | "industries";
+type CardMenu = "services" | "solutions" | "products";
+type MenuKey = CardMenu | "industries";
 
 const ease = [0.22, 1, 0.36, 1] as const;
+const industryCount = industries.length;
 
-// Parent company website, linked from the header
-const SLB_PARENT = "https://slbrothers.co.uk";
-
+// The Industries menu is fetched the first time a desktop visitor points at the header,
+// so phones never download it.
 const loadPanel = () => import("./industries-panel");
-const IndustriesPanel = dynamic(() => loadPanel().then((m) => m.IndustriesPanel), { ssr: false, loading: () => <div className="h-[320px]" /> });
+const IndustriesPanel = dynamic(() => loadPanel().then((m) => m.IndustriesPanel), {
+  ssr: false,
+  loading: () => <div className="h-[340px]" />,
+});
 
-const menus: Record<CardMenu, { intro: { title: string; body: string }; items: { title: string; body: string; href: string }[] }> = {
-  solutions: {
-    intro: { title: "Who we work with", body: "Software and AI for every stage of a business." },
+// Section links start with "/" so they also work from the industry pages.
+const menus: Record<CardMenu, { items: { title: string; body: string; href: string; tone: "mint" | "ocean" | "forest" }[] }> = {
+  services: {
     items: [
-      { title: "Startups", body: "Launch your web or mobile product.", href: "/#solutions" },
-      { title: "Growing businesses", body: "Automate and scale operations.", href: "/#solutions" },
-      { title: "Enterprises", body: "Add AI to the systems you run, safely.", href: "/#solutions" },
+      { title: "AI Agents", body: "Digital workers across your tools.", href: "/#services", tone: "ocean" },
+      { title: "AI Voice Agents", body: "Answer and make calls 24/7.", href: "/#services", tone: "mint" },
+      { title: "WhatsApp Automation", body: "Bookings, orders and support.", href: "/#services", tone: "forest" },
+      { title: "AI Lead Generation", body: "Find and qualify prospects.", href: "/#services", tone: "ocean" },
+    ],
+  },
+  solutions: {
+    items: [
+      { title: "Founders & Startups", body: "From idea to launch in weeks.", href: "/#solutions", tone: "ocean" },
+      { title: "Enterprises", body: "Add AI to the systems you run, safely.", href: "/#solutions", tone: "mint" },
+      { title: "Education Providers", body: "Learning and assessment that scales.", href: "/#solutions", tone: "forest" },
     ],
   },
   products: {
-    intro: { title: "Our products", body: "Platforms we build, run and grow ourselves." },
     items: [
-      { title: "TrainifyHUB", body: "Learning management for training providers.", href: "https://trainifyhub.co.uk" },
-      { title: "Assessora", body: "Secure, fully invigilated online exams.", href: "https://assessora.slbrothers.co.uk" },
-      { title: "SnapSearch", body: "U-CAP engine for accredited training search.", href: "https://snapsearch.uk" },
+      { title: "TrainifyHUB", body: "Learning management for UK providers.", href: "https://trainifyhub.co.uk", tone: "mint" },
+      { title: "Exam Portal", body: "Online exams, results and analytics.", href: "/#products", tone: "ocean" },
+      { title: "Our approach", body: "How we make AI dependable.", href: "/#approach", tone: "forest" },
     ],
   },
 };
@@ -56,56 +66,21 @@ const links = [
 ];
 
 const mobileLinks = [
-  { label: "Services", href: "/services" },
+  { label: "Services", href: "/#services" },
   { label: "Industries", href: "/industries" },
   { label: "Solutions", href: "/#solutions" },
   { label: "Products", href: "/#products" },
   ...links,
-  { label: "Contact", href: "/contact" },
+  { label: "Contact", href: "#contact" },
 ];
-
-// Services mega menu: three groups, every service links to its own page
-function ServicesPanel({ onPick }: { onPick: () => void }) {
-  return (
-    <div>
-      <div className="grid grid-cols-3 gap-10">
-        {servicesByGroup.map((g, gi) => (
-          <motion.div key={g.key} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.35, delay: gi * 0.05, ease }}>
-            <p className="t-label border-b-2 border-ink pb-3 text-ink">{g.label}</p>
-            <ul>
-              {g.items.map((s) => {
-                const I = servicePageIcons[s.icon];
-                return (
-                  <li key={s.slug}>
-                    <Link href={serviceHref(s.slug)} onClick={onPick} className="group flex items-start gap-3 border-b border-line py-3.5 transition-colors hover:text-brand">
-                      <span className="flex h-8 w-8 shrink-0 items-center justify-center bg-surface text-brand transition-colors group-hover:bg-brand-deep group-hover:text-white"><I className="h-4 w-4" strokeWidth={1.8} /></span>
-                      <span className="min-w-0">
-                        <span className="block text-[14.5px] leading-snug font-semibold">{s.name}</span>
-                        <span className="t-body-sm block text-ink-soft">{s.short}</span>
-                      </span>
-                    </Link>
-                  </li>
-                );
-              })}
-            </ul>
-          </motion.div>
-        ))}
-      </div>
-      <div className="mt-8 flex items-center justify-between gap-6 bg-surface px-6 py-4">
-        <p className="t-body-sm text-ink-soft"><span className="font-semibold text-ink">Not sure where to start?</span> One discovery call covers every service.</p>
-        <Link href="/services" onClick={onPick} className="t-label group inline-flex items-center gap-2 text-brand">
-          All services <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-        </Link>
-      </div>
-    </div>
-  );
-}
 
 export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [mobile, setMobile] = useState(false);
   const [menu, setMenu] = useState<MenuKey | null>(null);
+  const [hover, setHover] = useState<string | null>(null);
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const viaHover = useRef(false);
   const pathname = usePathname();
   const inIndustries = pathname?.startsWith("/industries") ?? false;
 
@@ -113,129 +88,166 @@ export function Navbar() {
     const onScroll = () => setScrolled(window.scrollY > 24);
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && (setMenu(null), setMobile(false));
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setMenu(null);
     window.addEventListener("keydown", onKey);
     return () => { window.removeEventListener("scroll", onScroll); window.removeEventListener("keydown", onKey); };
   }, []);
 
+  // While the phone menu is open, the page behind it does not scroll
   useEffect(() => {
     document.documentElement.style.overflow = mobile ? "hidden" : "";
     return () => { document.documentElement.style.overflow = ""; };
   }, [mobile]);
 
+  // Close any open menu after navigating to another page
   useEffect(() => { setMenu(null); setMobile(false); }, [pathname]);
 
   const openMenu = (k: MenuKey) => { if (timer.current) clearTimeout(timer.current); setMenu(k); };
   const closeSoon = () => { timer.current = setTimeout(() => setMenu(null), 140); };
-  const navItem = "relative flex h-(--nav-h) items-center gap-1.5 px-2.5 text-[15px] font-medium transition-colors xl:px-3.5";
+  // A mouse opens menus on hover; touch and keyboard open them on tap or Enter. Clicking a menu
+  // that a hover opened keeps it open (a second click closes it), so it never flickers shut.
+  const onEnter = (e: ReactPointerEvent, k: MenuKey) => {
+    if (e.pointerType !== "mouse") return;
+    setHover(k);
+    if (menu !== k) viaHover.current = true;
+    openMenu(k);
+  };
+  const onToggle = (k: MenuKey) => {
+    const keep = menu === k && viaHover.current;
+    viaHover.current = false;
+    if (!keep) setMenu(menu === k ? null : k);
+  };
+  const raised = scrolled || menu !== null || mobile;
+  // A soft pill glides under the hovered item (or the item whose menu is open)
+  const pill = hover ?? menu;
+  const pillEl = <motion.span layoutId="nav-pill" transition={{ type: "spring", stiffness: 520, damping: 42 }} className="absolute inset-0 -z-10 rounded-full bg-ink/[0.055]" />;
+  const navItem = "relative isolate flex items-center gap-1 rounded-full px-3 py-2 text-[14.5px] whitespace-nowrap transition-colors duration-300 xl:px-3.5";
 
   return (
     <>
-      {/* Spacer: pages start below the floating header; the first section of a page can pull up under it with .under-header */}
-      <div aria-hidden className="h-(--header-space)" />
-
       <AnimatePresence>
-        {menu && <motion.div key="veil" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.25 }} onClick={() => setMenu(null)} className="fixed inset-0 z-40 hidden bg-night/40 lg:block" />}
+        {menu && (
+          <motion.div key="veil" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.3 }} onClick={() => setMenu(null)} className="fixed inset-0 z-40 bg-ink/15 backdrop-blur-md" />
+        )}
+        {mobile && (
+          <motion.div key="mobile-veil" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.25 }} onClick={() => setMobile(false)} className="fixed inset-0 z-40 bg-ink/25 lg:hidden" />
+        )}
       </AnimatePresence>
 
-      {/* Floating header: detached from the page edges, square corners, lifts with a shadow once scrolled */}
-      <header className="pointer-events-none fixed inset-x-0 top-0 z-50 pt-(--header-gap)" onMouseLeave={closeSoon}>
-        <div className="container-x">
-          <div className={cn("pointer-events-auto relative border border-line bg-white transition-shadow duration-300", scrolled || menu || mobile ? "shadow-[0_18px_40px_-18px_rgb(12_40_46/0.45)]" : "shadow-[0_10px_30px_-20px_rgb(12_40_46/0.35)]")}>
-            <div className="flex h-(--nav-h) items-center justify-between gap-4 pr-2 pl-5 lg:pl-6">
-              <div className="flex min-w-0 items-center gap-5 xl:gap-8">
-                <Link href="/" aria-label="SLB Technologies home" className="shrink-0"><Logo height={34} className="h-8 w-auto lg:h-[34px]" /></Link>
-                <nav className="hidden items-center lg:flex" aria-label="Primary" onPointerEnter={loadPanel} onFocus={loadPanel}>
-                  {order.map(({ key: k, label }) => {
-                    const active = menu === k || (k === "industries" && inIndustries);
-                    return (
-                      <button
-                        key={k}
-                        type="button"
-                        onPointerEnter={(e) => e.pointerType === "mouse" && openMenu(k)}
-                        onClick={() => setMenu(menu === k ? null : k)}
-                        aria-expanded={menu === k}
-                        className={cn(navItem, active ? "text-brand" : "text-ink hover:text-brand")}
-                      >
-                        {label}
-                        <ChevronDown className={cn("h-3.5 w-3.5 transition-transform duration-300", menu === k && "rotate-180")} strokeWidth={2.4} />
-                        <span aria-hidden className={cn("absolute inset-x-2.5 bottom-0 h-[3px] origin-left bg-brand transition-transform duration-300 xl:inset-x-3.5", menu === k ? "scale-x-100" : "scale-x-0")} />
-                      </button>
-                    );
-                  })}
+      <header className={cn("pointer-events-none fixed inset-x-0 top-0 z-50 transition-[translate] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]", scrolled && "-translate-y-(--topbar-h)")} onMouseLeave={closeSoon}>
+        <div className="pointer-events-auto"><TopBar hidden={scrolled} /></div>
+
+        {/* Floating capsule. At the top of the page it floats inside the hero frame; once scrolled it
+            settles 10px from the top of the screen and narrows on wide screens. Only the capsule and its
+            menus take clicks, so the page stays usable around them. */}
+        <div className={cn("container-x transition-[padding] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]", scrolled ? "pt-2.5" : "pt-[calc(var(--inset)+10px)] md:pt-[calc(var(--inset)+16px)]")}>
+          <div className={cn("cap pointer-events-auto relative", scrolled && "is-scrolled")}>
+            <div
+              className={cn(
+                "hairline relative flex h-[60px] items-center justify-between rounded-full pr-2 pl-4 transition-[background-color,box-shadow] duration-500 sm:pl-5 md:backdrop-blur-xl md:backdrop-saturate-150",
+                raised
+                  ? "bg-white/95 shadow-[0_18px_44px_-20px_rgb(20_60_45/0.38),0_2px_6px_-2px_rgb(20_60_45/0.08)] md:bg-white/80"
+                  : "bg-white/85 shadow-[0_12px_34px_-20px_rgb(20_60_45/0.32)] md:bg-white/60",
+              )}
+            >
+              <div className="flex min-w-0 items-center gap-4 xl:gap-8">
+                <Link href="/" aria-label="SLB Technologies home" className="shrink-0"><Logo height={40} className="h-9 sm:h-10" /></Link>
+                <nav className="hidden items-center lg:flex" aria-label="Primary" onPointerEnter={loadPanel} onFocus={loadPanel} onMouseLeave={() => setHover(null)}>
+                  {order.map(({ key: k, label }) => (
+                    <button
+                      key={k}
+                      type="button"
+                      onPointerEnter={(e) => onEnter(e, k)}
+                      onClick={() => onToggle(k)}
+                      aria-expanded={menu === k}
+                      className={cn(navItem, menu === k || (k === "industries" && inIndustries) ? "text-ink" : "text-ink-soft hover:text-ink")}
+                    >
+                      {pill === k && pillEl}
+                      {label}
+                      <ChevronDown className={cn("h-3.5 w-3.5 transition-transform duration-300", menu === k && "rotate-180")} />
+                    </button>
+                  ))}
                   {links.map((l) => (
-                    <a key={l.href} href={l.href} onPointerEnter={(e) => e.pointerType === "mouse" && closeSoon()} className={cn(navItem, "text-ink hover:text-brand")}>{l.label}</a>
+                    <a key={l.href} href={l.href} onPointerEnter={(e) => { if (e.pointerType === "mouse") { setHover(l.href); closeSoon(); } }} className={cn(navItem, "text-ink-soft hover:text-ink")}>
+                      {pill === l.href && pillEl}
+                      {l.label}
+                    </a>
                   ))}
                 </nav>
               </div>
-              <div className="flex shrink-0 items-center gap-2">
-                <a href={SLB_PARENT} target="_blank" rel="noreferrer" className="group hidden h-[50px] items-center gap-2 border-r border-line px-4 text-[15px] font-medium text-ink-soft transition-colors hover:text-brand xl:inline-flex">
-                  <span className="leading-none">SL Brothers</span>
-                  <ArrowUpRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" strokeWidth={2.4} />
-                </a>
-                <a href="/contact" className="btn btn-primary hidden sm:inline-flex">Book a consultation <ArrowRight className="arrow h-4 w-4" strokeWidth={2.2} /></a>
-                <button type="button" onClick={() => setMobile((v) => !v)} className="flex h-[51px] w-[51px] items-center justify-center border border-line text-ink lg:hidden" aria-label={mobile ? "Close menu" : "Open menu"} aria-expanded={mobile}>
+              <div className="flex shrink-0 items-center gap-1.5">
+                <a href="#contact" className="btn-mint hidden h-11 items-center rounded-full px-5 text-[14.5px] font-medium whitespace-nowrap transition-all duration-300 hover:-translate-y-0.5 sm:inline-flex"><span className="lg:hidden xl:inline">Book a discovery call</span><span className="hidden lg:inline xl:hidden">Book a call</span></a>
+                <button type="button" onClick={() => setMobile((v) => !v)} className="btn-pearl inline-flex h-11 w-11 items-center justify-center rounded-full lg:hidden" aria-label={mobile ? "Close menu" : "Open menu"} aria-expanded={mobile}>
                   {mobile ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
                 </button>
               </div>
             </div>
 
-            {/* Desktop mega menus: a flat panel under the floating bar, the same width */}
+            {/* Desktop menus: a floating card under the capsule, the same width */}
             <AnimatePresence mode="wait">
               {menu && (
-                <motion.div key={menu} initial={{ opacity: 0, y: -8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -6 }} transition={{ duration: 0.25, ease }} onMouseEnter={() => openMenu(menu)} className="absolute -inset-x-px top-full hidden pt-2 lg:block">
-                  <div className="border border-line border-t-[3px] border-t-brand bg-white px-8 py-8 shadow-[0_30px_60px_-30px_rgb(12_40_46/0.45)]">
+                <motion.div key={menu} initial={{ opacity: 0, y: -6, scale: 0.985 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: -4, scale: 0.99 }} transition={{ duration: 0.3, ease }} onMouseEnter={() => openMenu(menu)} className="absolute inset-x-0 top-full hidden origin-top pt-2 lg:block">
+                  <div className="hairline overflow-hidden rounded-[28px] bg-white/95 shadow-[0_40px_90px_-40px_rgb(20_60_45/0.45)] backdrop-blur-xl">
                     {menu === "industries" ? (
                       <IndustriesPanel onPick={() => setMenu(null)} />
-                    ) : menu === "services" ? (
-                      <ServicesPanel onPick={() => setMenu(null)} />
                     ) : (
-                      <div className="grid grid-cols-[1fr_3fr] gap-10">
-                        <div className="border-r border-line pr-8">
-                          <p className="t-h3 text-ink">{menus[menu].intro.title}</p>
-                          <p className="t-body-sm mt-3 text-ink-soft">{menus[menu].intro.body}</p>
-                        </div>
-                        <div className={cn("grid gap-px bg-line", menus[menu].items.length === 4 ? "grid-cols-4" : "grid-cols-3")}>
-                          {menus[menu].items.map((it, i) => (
-                            <motion.a key={it.title} href={it.href} {...(it.href.startsWith("http") ? { target: "_blank", rel: "noreferrer" } : {})} onClick={() => setMenu(null)} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.35, delay: i * 0.04, ease }} className="bar-hover group flex min-h-[160px] flex-col bg-white p-6 transition-colors hover:bg-surface">
-                              <span className="t-label-sm text-brand">{String(i + 1).padStart(2, "0")}</span>
-                              <span className="mt-4 text-[17px] leading-snug font-semibold text-ink">{it.title}</span>
-                              <span className="t-body-sm mt-1.5 text-ink-soft">{it.body}</span>
-                              <ArrowUpRight className="mt-auto h-4 w-4 self-end text-ink/30 transition-colors group-hover:text-brand" />
-                            </motion.a>
-                          ))}
-                        </div>
+                      <div className={cn("grid gap-5 p-5", menus[menu].items.length === 4 ? "grid-cols-4" : "grid-cols-3")}>
+                        {menus[menu].items.map((it, i) => (
+                          <motion.a key={it.title} href={it.href} {...(it.href.startsWith("http") ? { target: "_blank", rel: "noreferrer" } : {})} onClick={() => setMenu(null)} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.4, delay: i * 0.05, ease }} className="group block">
+                            <Aurora tone={it.tone} className="hairline h-36 rounded-2xl">
+                              <div className="glass absolute inset-x-[18%] top-[22%] bottom-[-12%] rounded-xl transition-transform duration-500 group-hover:-translate-y-2" />
+                            </Aurora>
+                            <div className="mt-3 flex items-start justify-between gap-3 px-1">
+                              <div>
+                                <p className="font-display text-[1.2rem] text-ink">{it.title}</p>
+                                <p className="mt-0.5 text-[13.5px] text-muted">{it.body}</p>
+                              </div>
+                              <ArrowUpRight className="mt-1 h-4 w-4 text-ink/30 transition-all duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-ink" />
+                            </div>
+                          </motion.a>
+                        ))}
                       </div>
                     )}
                   </div>
                 </motion.div>
               )}
             </AnimatePresence>
-          </div>
 
-          {/* Phone and tablet menu: a panel under the floating bar */}
-          <AnimatePresence>
-            {mobile && (
-              <motion.nav initial={{ opacity: 0, y: -6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -6 }} transition={{ duration: 0.2 }} className="pointer-events-auto mt-2 max-h-[calc(100svh-var(--header-space)-16px)] overflow-y-auto overscroll-contain border border-line bg-white px-5 py-2 shadow-[0_30px_60px_-30px_rgb(12_40_46/0.45)] lg:hidden" aria-label="Mobile">
-                {mobileLinks.map((item, i) => (
-                  <motion.a key={item.label} href={item.href} onClick={() => setMobile(false)} initial={{ opacity: 0, x: -12 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.35, delay: i * 0.04, ease }} className="flex items-center justify-between border-b border-line py-4 text-[18px] font-semibold tracking-[-0.01em] text-ink">
-                    {item.label}
-                    {item.href === "/industries" ? <span className="chip">{industries.length} sectors</span> : <ArrowRight className="h-5 w-5 text-brand" />}
-                  </motion.a>
-                ))}
-                <a href={SLB_PARENT} target="_blank" rel="noreferrer" className="flex items-center justify-between border-b border-line py-4 text-[18px] font-semibold tracking-[-0.01em] text-ink">
-                  SL Brothers Ltd <ArrowUpRight className="h-5 w-5 text-brand" />
-                </a>
-                <div className="grid gap-3 py-5">
-                  <a href="/contact" onClick={() => setMobile(false)} className="btn btn-primary w-full">Book a consultation</a>
-                  <div className="grid grid-cols-2 gap-3">
-                    {phoneHref && <a href={phoneHref} className="btn btn-outline">Call</a>}
-                    {whatsappHref ? <a href={whatsappHref} target="_blank" rel="noreferrer" className="btn btn-outline">WhatsApp</a> : <a href={`mailto:${contact.email}`} className="btn btn-outline">Email</a>}
+            {/* Phone menu: a floating card under the capsule */}
+            <AnimatePresence>
+              {mobile && (
+                <motion.nav initial={{ opacity: 0, y: -8, scale: 0.98 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: -6, scale: 0.98 }} transition={{ duration: 0.3, ease }} className="absolute inset-x-0 top-full origin-top pt-2 lg:hidden" aria-label="Mobile">
+                  <div className="hairline max-h-[calc(100svh-var(--topbar-h)-100px)] overflow-y-auto overscroll-contain rounded-[28px] bg-white px-5 py-1 shadow-[0_30px_80px_-30px_rgb(20_60_45/0.45)]">
+                    {mobileLinks.map((item) =>
+                      item.href.includes("#") ? (
+                        <a key={item.label} href={item.href} onClick={() => setMobile(false)} className="block border-b border-line/70 py-4 text-[17px] text-ink">{item.label}</a>
+                      ) : (
+                        <Link key={item.label} href={item.href} onClick={() => setMobile(false)} className="flex items-center justify-between border-b border-line/70 py-4 text-[17px] text-ink">
+                          {item.label}
+                          <span className="rounded-full bg-sage px-2.5 py-0.5 text-[12px] text-brand-800">{industryCount} sectors</span>
+                        </Link>
+                      ),
+                    )}
+                    <div className="flex gap-2 pt-4 pb-4">
+                      {phoneHref && (
+                        <a href={phoneHref} className="btn-pearl flex flex-1 flex-col items-center gap-1.5 rounded-2xl py-3 text-[13px] text-ink">
+                          <Phone className="h-4 w-4 text-brand-700" strokeWidth={1.8} />Call
+                        </a>
+                      )}
+                      {whatsappHref && (
+                        <a href={whatsappHref} target="_blank" rel="noreferrer" className="btn-pearl flex flex-1 flex-col items-center gap-1.5 rounded-2xl py-3 text-[13px] text-ink">
+                          <MessageCircle className="h-4 w-4 text-brand-700" strokeWidth={1.8} />WhatsApp
+                        </a>
+                      )}
+                      <a href={`mailto:${contact.email}`} className="btn-pearl flex flex-1 flex-col items-center gap-1.5 rounded-2xl py-3 text-[13px] text-ink">
+                        <Mail className="h-4 w-4 text-brand-700" strokeWidth={1.8} />Email
+                      </a>
+                    </div>
                   </div>
-                </div>
-              </motion.nav>
-            )}
-          </AnimatePresence>
+                </motion.nav>
+              )}
+            </AnimatePresence>
+          </div>
         </div>
       </header>
     </>
