@@ -13,7 +13,7 @@ export function Showreel({
   className,
 }: { title?: ReactNode; body?: string; wide?: boolean; className?: string }) {
   return (
-    <section className={cn("bg-[linear-gradient(180deg,#e6f2ec_0%,#fbfcfa_100%)] py-12 md:py-16", className)}>
+    <section className={cn(" py-12 md:py-16", className)}>
       <div className={cn(wide ? "container-wide" : "container-x", "grid gap-5 lg:grid-cols-3 lg:grid-rows-[auto_auto]")}>
         <Reveal className="lg:row-span-2">
           <ShowcaseVideo cover focus="50% 35%" src="/videos/it-2.mp4" label="Developer reviewing code" className="aspect-[4/5] h-full lg:aspect-auto lg:min-h-[560px]" />

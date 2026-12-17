@@ -7,7 +7,7 @@ import { cn } from "@/lib/utils";
 
 export function Products() {
   return (
-    <section id="products" className="bg-surface py-12 text-ink md:py-16">
+    <section id="products" className=" py-12 text-ink md:py-16">
       <div className="container-x">
         <SectionHeading title="Products we build, run and grow ourselves." />
 

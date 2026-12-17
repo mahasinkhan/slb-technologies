@@ -8,7 +8,7 @@ const d = (s: number) => ({ animationDelay: `${s}s` });
 // Home hero: the Matrix Junction laser behind a centred headline and two actions. Nothing else.
 export function Hero() {
   return (
-    <section className="under-header relative isolate flex min-h-[640px] flex-col overflow-hidden bg-[#fbfcfa] text-ink md:h-[100svh] md:min-h-[700px]" aria-label="Introduction">
+    <section className="under-header relative isolate flex min-h-[640px] flex-col overflow-hidden text-ink md:h-[100svh] md:min-h-[700px]" aria-label="Introduction">
       {/* Matrix Junction laser (raw WebGL, sandboxed). The colours are inverted on the wrapper,
           so the black stage becomes white and the beams read as fine green lines. */}
       <div className="a-fade absolute inset-0 -z-20 [filter:invert(1)_hue-rotate(110deg)_saturate(1.4)_contrast(0.7)_brightness(1.12)] opacity-80" style={d(0.1)}>
@@ -16,8 +16,8 @@ export function Hero() {
       </div>
 
       {/* Centre veil keeps the headline readable over the beams */}
-      <div aria-hidden className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_55%_45%_at_50%_50%,rgb(251_252_250/0.85),transparent_75%)]" />
-      <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 -z-10 h-40 bg-gradient-to-t from-[#fbfcfa] to-transparent" />
+      <div aria-hidden className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_55%_45%_at_50%_50%,rgb(255_255_255/0.85),transparent_75%)]" />
+      <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 -z-10 h-40 bg-gradient-to-t from-white to-transparent" />
 
       {/* Content ignores the pointer so the laser still reacts to the mouse; only the buttons take clicks */}
       <div className="pointer-events-none container-x relative flex flex-1 flex-col items-center justify-center py-16 text-center">

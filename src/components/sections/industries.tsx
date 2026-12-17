@@ -7,7 +7,7 @@ import { SectionHeading } from "@/components/ui/section-heading";
 // Plain server-rendered list: every row is a normal link.
 export function Industries() {
   return (
-    <section id="industries" className="bg-surface py-12 md:py-16">
+    <section id="industries" className=" py-12 md:py-16">
       <div className="container-x">
         <SectionHeading
           title={<>Built for the way <span className="text-brand">your industry</span> works.</>}

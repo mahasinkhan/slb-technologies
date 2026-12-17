@@ -161,7 +161,7 @@ export default async function ServicePage({ params }: Props) {
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
 
         {/* Hero: dark or light depending on the service, product visual on the right */}
-        <section className={cn("relative -mt-(--header-space) overflow-hidden pt-[calc(var(--header-space)+3rem)] pb-14 md:pt-[calc(var(--header-space)+4.5rem)] md:pb-20", dark ? "bg-night text-white" : "bg-surface text-ink")}>
+        <section className={cn("relative -mt-(--header-space) overflow-hidden pt-[calc(var(--header-space)+3rem)] pb-14 md:pt-[calc(var(--header-space)+4.5rem)] md:pb-20", dark ? " text-white" : " text-ink")}>
           <div aria-hidden className={cn("pointer-events-none absolute inset-0 [background-size:26px_26px] [mask-image:linear-gradient(to_right,transparent,#000_70%)]", dark ? "[background-image:radial-gradient(rgb(255_255_255/0.08)_1px,transparent_1px)]" : "[background-image:radial-gradient(rgb(6_60_40/0.09)_1px,transparent_1px)]")} />
           <div className="container-x relative grid items-center gap-12 lg:grid-cols-[1fr_1.05fr] lg:gap-16">
             <div className="min-w-0">
@@ -204,7 +204,7 @@ export default async function ServicePage({ params }: Props) {
         </section>
 
         {/* Process on a dark band with a tick ruler */}
-        <section className="bg-surface py-12 text-ink md:py-16">
+        <section className=" py-12 text-ink md:py-16">
           <div className="container-x">
             <SectionHeading title="From first call to live." />
             <TickRuler className="mt-8" />
@@ -221,7 +221,7 @@ export default async function ServicePage({ params }: Props) {
         </section>
 
         {/* Industry use cases, each linking to its industry page */}
-        <section className="bg-surface py-12 md:py-16">
+        <section className=" py-12 md:py-16">
           <div className="container-x">
             <SectionHeading title={<>{s.name} across <span className="text-brand">industries</span>.</>} />
             <ul className="mt-8 grid gap-px border border-line bg-line md:grid-cols-3">
@@ -305,7 +305,7 @@ export default async function ServicePage({ params }: Props) {
         </section>
 
         {/* Related services */}
-        <section className="bg-surface py-12 md:py-16">
+        <section className=" py-12 md:py-16">
           <div className="container-x">
             <div className="flex items-end justify-between gap-6">
               <h2 className="t-h2 text-ink">Related services</h2>

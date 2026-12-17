@@ -43,7 +43,7 @@ export default async function ContactPage({ searchParams }: Props) {
     <>
       <Navbar />
       <main id="top">
-        <section className="relative -mt-(--header-space) overflow-hidden bg-surface pt-[calc(var(--header-space)+3rem)] pb-28 text-ink md:pt-[calc(var(--header-space)+4.5rem)] md:pb-36">
+        <section className="relative -mt-(--header-space) overflow-hidden pt-[calc(var(--header-space)+3rem)] pb-28 text-ink md:pt-[calc(var(--header-space)+4.5rem)] md:pb-36">
           <div aria-hidden className="pointer-events-none absolute inset-0 [background-image:radial-gradient(rgb(6_60_40/0.09)_1px,transparent_1px)] [background-size:26px_26px] [mask-image:linear-gradient(to_right,transparent,#000_75%)]" />
           <div className="container-x relative">
             <h1 className="t-display max-w-3xl">

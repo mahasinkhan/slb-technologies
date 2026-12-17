@@ -18,7 +18,7 @@ const link = "text-[14px] leading-[22px] text-ink-soft transition-colors hover:t
 // Light footer: plain links only, so it adds no JavaScript.
 export function Footer() {
   return (
-    <footer className="border-t border-line bg-surface text-ink">
+    <footer className="border-t border-line text-ink">
       <div className="h-[3px] bg-brand" />
       <div className="container-x pt-20 pb-10">
         <div className="grid gap-12 lg:grid-cols-[1fr_2.4fr]">

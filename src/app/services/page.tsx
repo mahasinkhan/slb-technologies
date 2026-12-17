@@ -63,7 +63,7 @@ export default function ServicesPage() {
         </section>
 
         {servicesByGroup.map((g, gi) => (
-          <section key={g.key} className={cn("py-12 md:py-16", gi % 2 === 1 && "bg-surface")}>
+          <section key={g.key} className={cn("py-12 md:py-16", gi % 2 === 1 && "")}>
             <div className="container-x">
               <Reveal>
                 <div className="border-b-2 border-ink pb-6">
@@ -107,7 +107,7 @@ export default function ServicesPage() {
         ))}
 
         {/* Supporting expertise */}
-        <section className="bg-surface py-12 text-ink md:py-16">
+        <section className=" py-12 text-ink md:py-16">
           <div className="container-x grid gap-10 lg:grid-cols-[1fr_2fr]">
             <Reveal>
               <h2 className="t-h1">Everything around it.</h2>

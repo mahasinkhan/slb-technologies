@@ -12,7 +12,7 @@ const pages = { startups: "startups", growing: "growing-businesses", enterprise:
 // Solutions: software for each stage of a business. Plain server-rendered cards, no tabs or motion.
 export function Solutions() {
   return (
-    <section id="solutions" className="bg-surface py-12 md:py-16">
+    <section id="solutions" className=" py-12 md:py-16">
       <div className="container-x">
         <SectionHeading
           title={<>Software for every <span className="text-brand">stage of growth.</span></>}

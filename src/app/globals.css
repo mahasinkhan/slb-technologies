@@ -64,7 +64,8 @@
   /* First section of a page slides up under the floating header and pads its content back down */
   .under-header { margin-top: calc(-1 * var(--header-space)); padding-top: var(--header-space); }
 
-  .container-x { width: 100%; max-width: 1440px; margin-inline: auto; padding-inline: var(--gutter); }
+  /* One wide width for the whole site: a small, even margin on both sides */
+  .container-x { width: 100%; max-width: 1880px; margin-inline: auto; padding-inline: clamp(0.75rem, 1.6vw, 1.75rem); }
   /* Wide wrapper for full-width hero pages: small even margin on both sides */
   .container-wide { width: 100%; max-width: 1880px; margin-inline: auto; padding-inline: clamp(0.75rem, 1.6vw, 1.75rem); }
 
