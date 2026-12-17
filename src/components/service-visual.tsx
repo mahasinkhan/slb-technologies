@@ -26,7 +26,7 @@ function Window({ title, icon: Icon, right, children, className }: { title: stri
 }
 
 const Live = ({ label = "Live" }: { label?: string }) => (
-  <span className="t-label-sm flex shrink-0 items-center gap-1.5 text-ink-soft"><span className="h-1.5 w-1.5 bg-brand [animation:pulse-dot_1.6s_ease-in-out_infinite]" />{label}</span>
+  <span className="t-label-sm flex shrink-0 items-center gap-1.5 text-ink-soft"><span className="h-1.5 w-1.5 bg-brand-soft [animation:pulse-dot_1.6s_ease-in-out_infinite]" />{label}</span>
 );
 
 /* 1. Agentic AI: an agent run with tool steps and a human approval */
@@ -46,7 +46,7 @@ function AgenticVisual() {
             <span className="relative flex h-7 w-7 shrink-0 items-center justify-center border border-line bg-surface"><s.icon className="h-3.5 w-3.5 text-ink" strokeWidth={1.8} /></span>
             <span className="min-w-0 flex-1 truncate text-[13px] text-ink">{s.text}</span>
             <span className="t-label-sm hidden text-ink-soft sm:inline">{s.meta}</span>
-            <span className="flex h-5 w-5 shrink-0 items-center justify-center bg-brand-deep"><Check className="h-3 w-3 text-white" strokeWidth={3} /></span>
+            <span className="flex h-5 w-5 shrink-0 items-center justify-center icon-tile"><Check className="h-3 w-3" strokeWidth={3} /></span>
           </li>
         ))}
       </ol>
@@ -54,7 +54,7 @@ function AgenticVisual() {
         <p className="t-label-sm text-brand">Needs your approval</p>
         <p className="mt-1.5 text-[13.5px] font-semibold">Send welcome pack and open the account?</p>
         <div className="mt-3 flex gap-2">
-          <span className="bg-brand px-3 py-1.5 text-[11px] font-bold tracking-[0.04em] text-white uppercase">Approve</span>
+          <span className="icon-tile-hot px-3 py-1.5 text-[11px] font-bold tracking-[0.04em] uppercase">Approve</span>
           <span className="border border-ink/20 bg-white px-3 py-1.5 text-[11px] font-bold tracking-[0.04em] uppercase">Review</span>
         </div>
       </div>
@@ -106,21 +106,21 @@ function WhatsAppVisual() {
   return (
     <div className="relative flex items-end justify-center gap-4">
       <div className="w-[270px] shrink-0 border-[6px] border-[#0b1416] bg-[#f6faf8] text-ink shadow-[0_30px_60px_-30px_rgb(0_0_0/0.8)]">
-        <div className="flex items-center gap-2.5 bg-brand-deep px-3 py-3 text-white">
-          <span className="flex h-8 w-8 items-center justify-center bg-brand text-[11px] font-bold">YB</span>
+        <div className="flex items-center gap-2.5 accent-panel px-3 py-3">
+          <span className="flex h-8 w-8 items-center justify-center bg-white text-[11px] font-bold text-brand">YB</span>
           <span className="leading-tight">
             <span className="block text-[13px] font-semibold">Your Business</span>
             <span className="block text-[10.5px] text-white/60">Business account</span>
           </span>
         </div>
         <div className="space-y-2 px-3 py-4 text-[12.5px] leading-snug">
-          <p className="demo-pop ml-auto max-w-[80%] bg-brand-deep px-3 py-2 text-white" style={at(0)}>Hi, do you have a table for 4 tonight?</p>
+          <p className="demo-pop ml-auto max-w-[80%] bg-[#dff3e8] px-3 py-2 text-ink" style={at(0)}>Hi, do you have a table for 4 tonight?</p>
           <p className="demo-pop max-w-[85%] border-l-[3px] border-brand bg-white px-3 py-2" style={at(1)}>Yes. We have 7:00pm or 8:30pm. Which would you like?</p>
           <div className="demo-pop grid grid-cols-2 gap-1.5" style={at(2)}>
             <span className="border border-ink/15 bg-white py-1.5 text-center text-[12px] font-semibold text-brand">7:00pm</span>
             <span className="border border-ink/15 bg-white py-1.5 text-center text-[12px] font-semibold text-brand">8:30pm</span>
           </div>
-          <p className="demo-pop ml-auto max-w-[80%] bg-brand-deep px-3 py-2 text-white" style={at(3)}>7:00pm please</p>
+          <p className="demo-pop ml-auto max-w-[80%] bg-[#dff3e8] px-3 py-2 text-ink" style={at(3)}>7:00pm please</p>
           <div className="demo-pop max-w-[85%] bg-white px-3 py-2.5" style={at(4)}>
             <p className="t-label-sm text-brand">Booking confirmed</p>
             <p className="mt-1 font-semibold">Table for 4, tonight 7:00pm</p>
@@ -158,16 +158,16 @@ function LeadsVisual() {
         {rows.map((r, k) => (
           <li key={r.name} className="demo-pop grid grid-cols-[1.6fr_1fr_0.8fr] items-center gap-3 border-b border-line px-4 py-3 text-[12.5px] sm:grid-cols-[1.6fr_1fr_1.1fr_0.8fr]" style={at(k)}>
             <span className="min-w-0"><span className="block truncate font-semibold">{r.name}</span><span className="block text-[11px] text-ink-soft">{r.sector}</span></span>
-            <span className="flex items-center gap-2"><span className="h-1.5 flex-1 bg-line"><span className="block h-full origin-left bg-brand [animation:bar-grow_1s_var(--ease-out)_both]" style={{ width: `${r.score}%`, animationDelay: `${0.6 + k * 0.18}s` }} /></span><span className="w-6 text-right font-semibold tabular-nums">{r.score}</span></span>
+            <span className="flex items-center gap-2"><span className="h-1.5 flex-1 bg-line"><span className="block h-full origin-left bg-brand-soft [animation:bar-grow_1s_var(--ease-out)_both]" style={{ width: `${r.score}%`, animationDelay: `${0.6 + k * 0.18}s` }} /></span><span className="w-6 text-right font-semibold tabular-nums">{r.score}</span></span>
             <span className="hidden truncate text-ink-soft sm:block">{r.signal}</span>
-            <span className={cn("t-label-sm justify-self-start px-1.5 py-0.5", r.status === "Meeting" ? "bg-brand text-white" : r.status === "Replied" ? "bg-brand-deep text-white" : "bg-surface text-ink")}>{r.status}</span>
+            <span className={cn("t-label-sm justify-self-start px-1.5 py-0.5", r.status === "Meeting" ? "icon-tile-hot" : r.status === "Replied" ? "icon-tile" : "bg-surface text-ink")}>{r.status}</span>
           </li>
         ))}
       </ul>
       <div className="demo-pop flex items-center gap-2 px-4 py-4" style={at(4)}>
         {[{ i: Mail, t: "Email" }, { i: Globe, t: "LinkedIn" }, { i: Mail, t: "Follow-up" }, { i: Calendar, t: "Meeting" }].map((s, k) => (
           <span key={s.t} className="flex flex-1 items-center gap-2">
-            <span className={cn("flex h-7 w-7 shrink-0 items-center justify-center", k === 3 ? "bg-brand text-white" : "bg-brand-deep text-white")}><s.i className="h-3.5 w-3.5" /></span>
+            <span className={cn("flex h-7 w-7 shrink-0 items-center justify-center", k === 3 ? "icon-tile-hot" : "icon-tile")}><s.i className="h-3.5 w-3.5" /></span>
             <span className="t-label-sm hidden text-ink-soft md:inline">{s.t}</span>
             {k < 3 && <span aria-hidden className="h-px flex-1 bg-line" />}
           </span>
@@ -183,13 +183,13 @@ function WebVisual() {
   return (
     <div className="bg-white text-ink shadow-[0_30px_60px_-30px_rgb(0_0_0/0.7)]">
       <div className="flex items-center gap-3 border-b border-line bg-surface px-3 py-2.5">
-        <span className="flex gap-1.5" aria-hidden><span className="h-2.5 w-2.5 bg-brand" /><span className="h-2.5 w-2.5 bg-night/25" /><span className="h-2.5 w-2.5 bg-night/25" /></span>
+        <span className="flex gap-1.5" aria-hidden><span className="h-2.5 w-2.5 bg-brand-soft" /><span className="h-2.5 w-2.5 bg-night/25" /><span className="h-2.5 w-2.5 bg-night/25" /></span>
         <span className="flex-1 truncate border border-line bg-white px-3 py-1 text-[11.5px] text-ink-soft">app.yourcompany.com/dashboard</span>
       </div>
       <div className="grid grid-cols-[44px_1fr] sm:grid-cols-[150px_1fr]">
-        <nav className="border-r border-line bg-brand-deep py-3 text-white/70">
+        <nav className="border-r border-line bg-[#f1f8f4] py-3 text-ink-soft">
           {[LayoutDashboard, Users, Package, FileText, Settings].map((I, k) => (
-            <span key={k} className={cn("flex items-center gap-2.5 px-3 py-2 text-[12px]", k === 0 && "bg-white/10 text-white")}>
+            <span key={k} className={cn("flex items-center gap-2.5 px-3 py-2 text-[12px]", k === 0 && "icon-tile")}>
               <I className="h-4 w-4 shrink-0" strokeWidth={1.8} />
               <span className="hidden sm:inline">{["Overview", "Customers", "Orders", "Reports", "Settings"][k]}</span>
             </span>
@@ -220,7 +220,7 @@ function WebVisual() {
 function MobileVisual() {
   const Phone = ({ children, className, style }: { children: React.ReactNode; className?: string; style?: React.CSSProperties }) => (
     <div className={cn("w-[210px] shrink-0 border-[6px] border-[#0b1416] bg-white text-ink shadow-[0_30px_60px_-30px_rgb(0_0_0/0.8)]", className)} style={style}>
-      <div className="flex justify-between bg-white px-3 pt-2 text-[10px] font-semibold"><span>9:41</span><span className="flex gap-1" aria-hidden><span className="h-2 w-3 bg-brand-deep" /><span className="h-2 w-2 bg-brand-deep" /></span></div>
+      <div className="flex justify-between bg-white px-3 pt-2 text-[10px] font-semibold"><span>9:41</span><span className="flex gap-1" aria-hidden><span className="h-2 w-3 bg-ink/60" /><span className="h-2 w-2 bg-ink/60" /></span></div>
       {children}
     </div>
   );
@@ -230,17 +230,17 @@ function MobileVisual() {
         <div className="px-3 pt-3 pb-4">
           <p className="text-[11px] text-ink-soft">Good morning</p>
           <p className="text-[16px] font-semibold tracking-[-0.01em]">Sam</p>
-          <div className="mt-3 bg-brand p-3 text-white">
-            <p className="t-label-sm text-white/75">Rewards</p>
+          <div className="mt-3 accent-panel p-3">
+            <p className="t-label-sm text-brand">Rewards</p>
             <p className="mt-1 text-[20px] font-semibold">240 pts</p>
-            <div className="mt-2 h-1 bg-white/30"><span className="block h-full w-2/3 bg-white" /></div>
+            <div className="mt-2 h-1 bg-white/70"><span className="block h-full w-2/3 bg-brand-soft" /></div>
           </div>
           <div className="mt-3 grid grid-cols-2 gap-1.5">
             {["Order", "Book", "Offers", "Account"].map((t) => <span key={t} className="border border-line py-2.5 text-center text-[11px] font-semibold">{t}</span>)}
           </div>
         </div>
         <div className="grid grid-cols-4 border-t border-line py-2">
-          {[0, 1, 2, 3].map((k) => <span key={k} className={cn("mx-auto h-1.5 w-1.5", k === 0 ? "bg-brand" : "bg-night/25")} />)}
+          {[0, 1, 2, 3].map((k) => <span key={k} className={cn("mx-auto h-1.5 w-1.5", k === 0 ? "bg-brand-soft" : "bg-night/25")} />)}
         </div>
       </Phone>
       <Phone className="demo-pop mb-8 hidden sm:block" style={at(2)}>
@@ -250,13 +250,13 @@ function MobileVisual() {
           <ol className="mt-4 space-y-3">
             {["Order placed", "Preparing", "Out for delivery", "Delivered"].map((t, k) => (
               <li key={t} className="flex items-center gap-2.5 text-[12px]">
-                <span className={cn("flex h-5 w-5 items-center justify-center", k < 2 ? "bg-brand-deep text-white" : k === 2 ? "bg-brand text-white" : "border border-line")}>{k < 2 && <Check className="h-3 w-3" strokeWidth={3} />}{k === 2 && <MapPin className="h-3 w-3" />}</span>
+                <span className={cn("flex h-5 w-5 items-center justify-center", k < 2 ? "icon-tile" : k === 2 ? "icon-tile-hot" : "border border-line")}>{k < 2 && <Check className="h-3 w-3" strokeWidth={3} />}{k === 2 && <MapPin className="h-3 w-3" />}</span>
                 <span className={k > 2 ? "text-ink-soft" : "font-semibold"}>{t}</span>
               </li>
             ))}
           </ol>
           <div className="mt-4 h-20 bg-surface [background-image:linear-gradient(rgb(6_60_40/0.08)_1px,transparent_1px),linear-gradient(90deg,rgb(6_60_40/0.08)_1px,transparent_1px)] [background-size:14px_14px]">
-            <span className="relative top-8 left-24 block h-3 w-3 bg-brand [animation:pulse-dot_1.4s_ease-in-out_infinite]" />
+            <span className="relative top-8 left-24 block h-3 w-3 bg-brand-soft [animation:pulse-dot_1.4s_ease-in-out_infinite]" />
           </div>
         </div>
       </Phone>
@@ -284,7 +284,7 @@ function CrmVisual() {
                   <p className="truncate text-[12px] font-semibold">{n}</p>
                   <p className="mt-1 flex items-center justify-between text-[11.5px]">
                     <span className="font-semibold tabular-nums">{v}</span>
-                    <span className="flex h-5 w-5 items-center justify-center bg-brand-deep text-[9px] font-bold text-white">{n.split(" ").map((w) => w[0]).slice(0, 2).join("")}</span>
+                    <span className="flex h-5 w-5 items-center justify-center icon-tile text-[9px] font-bold">{n.split(" ").map((w) => w[0]).slice(0, 2).join("")}</span>
                   </p>
                 </div>
               ))}
@@ -346,7 +346,7 @@ export function ServiceVisual({ kind, caption = true }: { kind: ServiceVisualKey
   return (
     <div className="relative overflow-hidden border border-line bg-[#e6f2ec] p-5 sm:p-9">
       <div aria-hidden className="absolute inset-0 [background-image:radial-gradient(rgb(6_60_40/0.10)_1px,transparent_1px)] [background-size:22px_22px]" />
-      <div aria-hidden className="absolute top-0 right-0 h-20 w-20 bg-brand sm:h-24 sm:w-24" />
+      <div aria-hidden className="absolute top-0 right-0 h-20 w-20 accent-panel sm:h-24 sm:w-24" />
       <div className="relative"><V /></div>
       {caption && <p className="t-label-sm relative mt-5 text-center text-muted">Example interface</p>}
     </div>

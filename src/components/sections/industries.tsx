@@ -23,7 +23,7 @@ export function Industries() {
                   return (
                     <li key={i.slug} className="border-b border-line">
                       <a href={industryHref(i.slug)} className="group flex items-center gap-3 py-4 transition-colors hover:text-brand">
-                        <I className="h-[18px] w-[18px] shrink-0 text-ink-soft transition-colors group-hover:text-brand" strokeWidth={1.7} />
+                        <span className="flex h-9 w-9 shrink-0 items-center justify-center icon-tile transition-colors group-hover:icon-tile-hot"><I className="h-4 w-4" strokeWidth={1.7} /></span>
                         <span className="min-w-0 flex-1">
                           <span className="block text-[15px] leading-snug font-medium">{i.name}</span>
                           <span className="t-body-sm block truncate text-ink-soft">{i.short}</span>

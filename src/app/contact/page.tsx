@@ -67,7 +67,7 @@ export default async function ContactPage({ searchParams }: Props) {
                 <ol className="mt-5 border-t border-line">
                   {steps.map((s, i) => (
                     <li key={s.title} className="grid grid-cols-[36px_1fr] gap-3 border-b border-line py-4">
-                      <span className="flex h-7 w-7 items-center justify-center bg-brand text-[12px] font-semibold text-white">{i + 1}</span>
+                      <span className="flex h-7 w-7 items-center justify-center icon-tile text-[12px] font-semibold">{i + 1}</span>
                       <span>
                         <span className="block text-[15.5px] font-medium text-ink">{s.title}</span>
                         <span className="t-body-sm mt-0.5 block text-ink-soft">{s.body}</span>

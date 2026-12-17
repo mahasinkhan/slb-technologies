@@ -58,12 +58,12 @@ export function Services() {
             );
           })}
           <Reveal delay={0.15} className="h-full">
-            <Link href="/services" className="group flex h-full min-h-[250px] flex-col justify-between bg-brand p-[26px] text-white transition-colors hover:bg-brand-deep">
-              <span className="t-label-sm text-white/75">Overview</span>
+            <Link href="/services" className="group flex h-full min-h-[250px] flex-col justify-between accent-panel p-[26px] transition-colors hover:accent-panel-hot">
+              <span className="t-label-sm text-brand">Overview</span>
               <span>
                 <span className="block text-[19px] font-semibold">All services</span>
-                <span className="t-body-sm mt-1.5 block text-white/80">Compare every service side by side.</span>
-                <ArrowRight className="mt-5 h-5 w-5 transition-transform group-hover:translate-x-1" />
+                <span className="t-body-sm mt-1.5 block text-ink-soft">Compare every service side by side.</span>
+                <ArrowRight className="mt-5 h-5 w-5 text-brand transition-transform group-hover:translate-x-1" />
               </span>
             </Link>
           </Reveal>
@@ -80,7 +80,7 @@ export function Services() {
               const Icon = supportIcons[s.icon]!;
               return (
                 <div key={s.title} className="bg-white p-5">
-                  <Icon className="h-5 w-5 text-brand" strokeWidth={1.7} />
+                  <span className="flex h-10 w-10 items-center justify-center icon-tile"><Icon className="h-[18px] w-[18px]" strokeWidth={1.7} /></span>
                   <p className="mt-4 text-[14.5px] leading-snug font-semibold text-ink">{s.title}</p>
                 </div>
               );

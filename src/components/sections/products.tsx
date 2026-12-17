@@ -33,7 +33,7 @@ export function Products() {
                   </ul>
                   <span className="mt-auto flex items-center justify-between gap-3 pt-10 text-[14px] font-medium">
                     <span className="truncate text-ink-soft">{p.domain}</span>
-                    <span className="flex h-9 w-9 shrink-0 items-center justify-center border border-line transition-colors group-hover:border-brand group-hover:bg-brand-deep group-hover:text-white"><ArrowUpRight className="h-4 w-4" /></span>
+                    <span className="flex h-9 w-9 shrink-0 items-center justify-center border border-line transition-colors group-hover:border-brand group-hover:icon-tile-hot"><ArrowUpRight className="h-4 w-4" /></span>
                   </span>
                 </a>
               </Reveal>

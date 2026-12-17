@@ -77,11 +77,11 @@ function Capabilities({ s }: { s: Service }) {
         <SectionHeading title={heading} />
         <div className="mt-8 grid gap-px border border-line bg-line md:grid-cols-2 lg:grid-cols-4">
           <Reveal className="md:col-span-2 lg:row-span-2">
-            <div className="relative flex h-full min-h-[320px] flex-col overflow-hidden bg-brand p-[26px] text-white md:p-10">
-              <div aria-hidden className="absolute -top-20 -right-20 h-56 w-56 border-[28px] border-white/15" />
-              <span className="t-label-sm text-white/80">01 / Core capability</span>
+            <div className="relative flex h-full min-h-[320px] flex-col overflow-hidden accent-panel p-[26px] md:p-10">
+              <div aria-hidden className="absolute -top-20 -right-20 h-56 w-56 border-[28px] border-white/60" />
+              <span className="t-label-sm text-brand">01 / Core capability</span>
               <h3 className="t-h2 relative mt-auto max-w-md pt-16">{lead.title}</h3>
-              <p className="t-body-lg relative mt-4 max-w-md text-white/75">{lead.body}</p>
+              <p className="t-body-lg relative mt-4 max-w-md text-ink-soft">{lead.body}</p>
             </div>
           </Reveal>
           {rest.slice(0, 4).map((c, i) => (
@@ -255,7 +255,7 @@ export default async function ServicePage({ params }: Props) {
               <ul className="mt-8 border-t-2 border-ink">
                 {s.deliverables.map((x) => (
                   <li key={x} className="flex items-center gap-4 border-b border-line py-4 text-[16px] font-medium text-ink">
-                    <span className="flex h-6 w-6 shrink-0 items-center justify-center bg-brand"><Check className="h-3.5 w-3.5 text-white" strokeWidth={3} /></span>{x}
+                    <span className="flex h-6 w-6 shrink-0 items-center justify-center icon-tile"><Check className="h-3.5 w-3.5" strokeWidth={3} /></span>{x}
                   </li>
                 ))}
               </ul>
@@ -293,7 +293,7 @@ export default async function ServicePage({ params }: Props) {
                 <details key={f.q} name="service-faq" open={i === 0} className="faq-item group border-b border-line">
                   <summary className="flex cursor-pointer list-none items-center justify-between gap-6 py-6 text-left [&::-webkit-details-marker]:hidden">
                     <span className="text-[18px] leading-[28px] font-semibold text-ink transition-colors group-open:text-brand">{f.q}</span>
-                    <span aria-hidden className="flex h-9 w-9 shrink-0 items-center justify-center border border-line text-ink transition-colors duration-300 group-open:border-brand group-open:bg-brand group-open:text-white">
+                    <span aria-hidden className="flex h-9 w-9 shrink-0 items-center justify-center border border-line text-ink transition-colors duration-300 group-open:border-brand group-open:icon-tile-hot">
                       <Plus className="h-4 w-4 transition-transform duration-300 group-open:rotate-45" strokeWidth={2} />
                     </span>
                   </summary>

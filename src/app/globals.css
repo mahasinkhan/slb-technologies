@@ -168,3 +168,13 @@
   color: #0b3d2a;
   box-shadow: inset 0 0 0 1px rgb(16 180 109 / 0.3);
 }
+
+/* Light accent panels (replace solid dark green): mint into pale lime, dark text */
+@utility accent-panel {
+  background: linear-gradient(135deg, #e6f7ee 0%, #d3f0e2 50%, #eef5c6 100%);
+  color: #121614;
+}
+@utility accent-panel-hot {
+  background: linear-gradient(135deg, #d6f2e4 0%, #bfe9d4 50%, #e5f1a8 100%);
+  color: #121614;
+}

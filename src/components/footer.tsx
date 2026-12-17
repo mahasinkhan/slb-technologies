@@ -33,7 +33,7 @@ const products = [
 
 const mapsHref = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(site.address)}`;
 
-const round = "flex h-11 w-11 items-center justify-center rounded-full border border-line text-ink transition-colors hover:border-brand hover:bg-brand hover:text-white";
+const round = "flex h-11 w-11 items-center justify-center rounded-full border border-line text-ink transition-colors hover:border-brand hover:icon-tile-hot";
 
 export function Footer() {
   const year = new Date().getFullYear();

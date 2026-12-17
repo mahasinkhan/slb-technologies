@@ -32,7 +32,7 @@ export function ContactForm({ services, service = "", industry = "" }: { service
     <AnimatePresence mode="wait">
       {state === "sent" ? (
         <motion.div key="ok" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="flex min-h-[520px] flex-col items-center justify-center text-center">
-          <span className="flex h-16 w-16 items-center justify-center bg-brand"><Check className="h-8 w-8 text-white" strokeWidth={2.6} /></span>
+          <span className="flex h-16 w-16 items-center justify-center icon-tile"><Check className="h-8 w-8" strokeWidth={2.6} /></span>
           <h2 className="t-h2 mt-8 text-ink">Thank you, we have your request.</h2>
           <p className="mt-2 max-w-sm text-ink-soft">We will reply within one working day to arrange your consultation.</p>
         </motion.div>

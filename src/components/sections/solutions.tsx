@@ -41,7 +41,7 @@ export function Solutions() {
                     {a.services.map((slug) => {
                       const s = services.find((x) => x.slug === slug);
                       return s ? (
-                        <Link key={slug} href={serviceHref(slug)} className="chip transition-colors hover:bg-brand-deep hover:text-white">{s.name}</Link>
+                        <Link key={slug} href={serviceHref(slug)} className="chip transition-colors hover:icon-tile-hot">{s.name}</Link>
                       ) : null;
                     })}
                   </div>

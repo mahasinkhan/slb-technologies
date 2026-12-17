@@ -20,7 +20,7 @@ export function Faq() {
               <details name="faq" open={i === 0} className="faq-item group border-b border-line">
                 <summary className="flex cursor-pointer list-none items-center justify-between gap-6 py-6 text-left [&::-webkit-details-marker]:hidden">
                   <span className="text-[18px] leading-[28px] font-semibold text-ink transition-colors group-open:text-brand">{f.q}</span>
-                  <span aria-hidden className="flex h-9 w-9 shrink-0 items-center justify-center border border-line text-ink transition-colors duration-300 group-open:border-brand group-open:bg-brand group-open:text-white">
+                  <span aria-hidden className="flex h-9 w-9 shrink-0 items-center justify-center border border-line text-ink transition-colors duration-300 group-open:border-brand group-open:icon-tile-hot">
                     <Plus className="h-4 w-4 transition-transform duration-300 group-open:rotate-45" strokeWidth={2} />
                   </span>
                 </summary>

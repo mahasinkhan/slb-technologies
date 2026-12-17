@@ -157,7 +157,7 @@ export default async function IndustryPage({ params }: Props) {
               <ol className="mt-10 grid gap-px bg-line sm:grid-cols-2 lg:grid-cols-4">
                 {detail.flow.map((f, k) => (
                   <li key={f.title} className="bg-surface py-6 pr-6 sm:p-7 sm:first:pl-0">
-                    <span className="text-[40px] leading-none font-semibold tracking-[-0.04em] text-brand">{String(k + 1).padStart(2, "0")}</span>
+                    <span className="text-[40px] leading-none font-semibold tracking-[-0.04em] text-brand-soft">{String(k + 1).padStart(2, "0")}</span>
                     <p className="mt-6 text-[18px] font-semibold">{f.title}</p>
                     <p className="mt-2 text-[15px] leading-[1.55] text-ink-soft">{f.body}</p>
                   </li>

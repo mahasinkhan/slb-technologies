@@ -90,7 +90,7 @@ export default function ServicesPage() {
                           <p className="mt-4 text-[15.5px] leading-[26px] text-ink-soft">{s.intro}</p>
                           <ul className="mt-6 border-t border-line">
                             {s.capabilities.slice(0, 3).map((c) => (
-                              <li key={c.title} className="flex items-center gap-3 border-b border-line py-3 text-[14px] font-medium text-ink"><span className="h-1.5 w-1.5 shrink-0 bg-brand" />{c.title}</li>
+                              <li key={c.title} className="flex items-center gap-3 border-b border-line py-3 text-[14px] font-medium text-ink"><span className="h-1.5 w-1.5 shrink-0 bg-brand-soft" />{c.title}</li>
                             ))}
                           </ul>
                           <Link href={serviceHref(s.slug)} className="t-label mt-auto inline-flex items-center gap-2 pt-8 text-brand">

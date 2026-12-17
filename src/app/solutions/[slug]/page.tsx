@@ -112,7 +112,7 @@ export default async function SolutionPage({ params }: Props) {
                       <ul className="mt-3 space-y-2.5">
                         {s.problems.map((p, k) => (
                           <li key={p.after} className="demo-pop flex items-start gap-3 text-[14.5px] font-medium text-ink" style={{ animationDelay: `${0.7 + k * 0.25}s` }}>
-                            <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center bg-brand text-white"><Check className="h-3 w-3" strokeWidth={3} /></span>
+                            <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center icon-tile"><Check className="h-3 w-3" strokeWidth={3} /></span>
                             {p.after}
                           </li>
                         ))}
@@ -199,7 +199,7 @@ export default async function SolutionPage({ params }: Props) {
                 <ul className="mt-8 space-y-4">
                   {s.outcomes.map((o) => (
                     <li key={o} className="flex items-start gap-3 border-b border-line pb-4 text-[16px] font-medium text-ink">
-                      <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center bg-brand text-white"><Check className="h-3 w-3" strokeWidth={3} /></span>
+                      <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center icon-tile"><Check className="h-3 w-3" strokeWidth={3} /></span>
                       {o}
                     </li>
                   ))}

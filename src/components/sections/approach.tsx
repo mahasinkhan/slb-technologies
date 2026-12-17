@@ -21,7 +21,7 @@ export function Approach() {
             <li key={s.title} className="h-full">
               <Reveal delay={i * 0.07} className="h-full">
                 <div className="bar-hover relative flex h-full flex-col bg-white p-[26px] md:p-8">
-                  <span className="text-[59px] leading-none font-semibold tracking-[-0.04em] text-brand">{String(i + 1).padStart(2, "0")}</span>
+                  <span className="text-[59px] leading-none font-semibold tracking-[-0.04em] text-brand-soft">{String(i + 1).padStart(2, "0")}</span>
                   <h3 className="t-h3 mt-10 text-ink">{s.title}</h3>
                   <p className="mt-3 text-[15px] leading-[26px] text-ink-soft">{s.body}</p>
                 </div>
@@ -40,7 +40,7 @@ export function Approach() {
             <ul className="grid grid-cols-2 gap-px border border-line bg-line">
               {capabilities.map((c) => (
                 <li key={c} className="flex items-center gap-3 bg-white px-5 py-4 text-[14px] font-semibold text-ink">
-                  <span aria-hidden className="h-2 w-2 shrink-0 bg-brand" />{c}
+                  <span aria-hidden className="h-2 w-2 shrink-0 bg-brand-soft" />{c}
                 </li>
               ))}
             </ul>
