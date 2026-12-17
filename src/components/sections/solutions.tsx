@@ -1,11 +1,13 @@
 import Link from "next/link";
 import { ArrowRight, Building2, Check, Rocket, TrendingUp } from "lucide-react";
 import { audiences } from "@/lib/content";
+import { solutionHref } from "@/lib/solutions";
 import { serviceHref, services } from "@/lib/services";
 import { Reveal } from "@/components/ui/reveal";
 import { SectionHeading } from "@/components/ui/section-heading";
 
 const icons = { startups: Rocket, growing: TrendingUp, enterprise: Building2 } as const;
+const pages = { startups: "startups", growing: "growing-businesses", enterprise: "enterprises" } as const;
 
 // Solutions: software for each stage of a business. Plain server-rendered cards, no tabs or motion.
 export function Solutions() {
@@ -43,9 +45,9 @@ export function Solutions() {
                       ) : null;
                     })}
                   </div>
-                  <a href="/contact" className="mt-auto inline-flex items-center gap-2 pt-8 text-[15px] font-semibold text-brand transition-colors hover:text-brand-deep">
-                    {a.cta} <ArrowRight className="h-4 w-4" />
-                  </a>
+                  <Link href={solutionHref(pages[a.key])} className="mt-auto inline-flex items-center gap-2 pt-8 text-[15px] font-semibold text-brand transition-colors hover:text-brand-deep">
+                    See how we help {a.tab.toLowerCase()} <ArrowRight className="h-4 w-4" />
+                  </Link>
                 </article>
               </Reveal>
             );

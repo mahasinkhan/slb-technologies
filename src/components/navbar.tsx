@@ -28,9 +28,9 @@ const menus: Record<CardMenu, { intro: { title: string; body: string }; items: {
   solutions: {
     intro: { title: "Who we work with", body: "Software and AI for every stage of a business." },
     items: [
-      { title: "Startups", body: "Launch your web or mobile product.", href: "/#solutions" },
-      { title: "Growing businesses", body: "Automate and scale operations.", href: "/#solutions" },
-      { title: "Enterprises", body: "Add AI to the systems you run, safely.", href: "/#solutions" },
+      { title: "Startups", body: "Launch your web or mobile product.", href: "/solutions/startups" },
+      { title: "Growing businesses", body: "Automate and scale operations.", href: "/solutions/growing-businesses" },
+      { title: "Enterprises", body: "Add AI to the systems you run, safely.", href: "/solutions/enterprises" },
     ],
   },
   products: {
@@ -58,7 +58,7 @@ const links = [
 const mobileLinks = [
   { label: "Services", href: "/services" },
   { label: "Industries", href: "/industries" },
-  { label: "Solutions", href: "/#solutions" },
+  { label: "Solutions", href: "/solutions" },
   { label: "Products", href: "/#products" },
   ...links,
   { label: "Contact", href: "/contact" },

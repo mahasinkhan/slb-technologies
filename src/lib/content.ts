@@ -30,7 +30,7 @@ export const heroImage = {
 
 export const nav = [
   { label: "Services", href: "/services" },
-  { label: "Solutions", href: "#solutions" },
+  { label: "Solutions", href: "/solutions" },
   { label: "Products", href: "#products" },
   { label: "How we work", href: "#approach" },
   { label: "FAQ", href: "#faq" },

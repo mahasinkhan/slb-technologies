@@ -30,7 +30,7 @@ export async function POST(req: Request) {
     `Company: ${(data.company ?? "").trim() || "-"}`,
     `Phone: ${(data.phone ?? "").trim().slice(0, 40) || "-"}`,
     `Service: ${service || "Not sure yet"}`,
-    ...(industry ? [`Industry page: ${industry}`] : []),
+    ...(industry ? [`From page: ${industry}`] : []),
     "",
     message,
   ];

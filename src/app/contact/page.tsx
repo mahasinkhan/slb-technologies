@@ -5,6 +5,7 @@ import { Footer } from "@/components/footer";
 import { ContactForm } from "@/components/contact-form";
 import { site } from "@/lib/content";
 import { contact, phoneHref, whatsappHref } from "@/lib/contact";
+import { solutions } from "@/lib/solutions";
 import { industries } from "@/lib/industries";
 import { services } from "@/lib/services";
 
@@ -23,13 +24,13 @@ const steps = [
   { title: "Get a clear proposal", body: "Scope, timeline and a fixed price, so there are no surprises." },
 ];
 
-type Props = { searchParams: Promise<{ service?: string; industry?: string }> };
+type Props = { searchParams: Promise<{ service?: string; industry?: string; solution?: string }> };
 
 export default async function ContactPage({ searchParams }: Props) {
-  const { service, industry } = await searchParams;
+  const { service, industry, solution } = await searchParams;
   // Links from service and industry pages pre-select the topic
   const preService = services.find((s) => s.slug === service)?.name ?? "";
-  const preIndustry = industries.find((i) => i.slug === industry)?.name ?? "";
+  const preIndustry = industries.find((i) => i.slug === industry)?.name ?? solutions.find((x) => x.slug === solution)?.name ?? "";
 
   const rows = [
     { icon: Mail, label: "Email", text: site.email, href: `mailto:${site.email}` },
