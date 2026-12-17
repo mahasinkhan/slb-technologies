@@ -12,15 +12,8 @@ export function Hero() {
       {/* Grid lines: strongest at the top, fading out completely towards the bottom */}
       <div
         aria-hidden
-        className="absolute inset-0 -z-10 [background-image:linear-gradient(to_right,rgb(6_116_74/0.22)_1px,transparent_1px),linear-gradient(to_bottom,rgb(6_116_74/0.22)_1px,transparent_1px)] [background-position:center_top] [background-size:64px_64px] [mask-image:linear-gradient(to_bottom,#000_0%,rgb(0_0_0/0.75)_35%,rgb(0_0_0/0.25)_70%,transparent_95%)]"
+        className="absolute inset-0 -z-10 [background-image:linear-gradient(to_right,rgb(6_116_74/0.18)_1px,transparent_1px),linear-gradient(to_bottom,rgb(6_116_74/0.18)_1px,transparent_1px)] [background-position:center_top] [background-size:32px_32px] [mask-image:linear-gradient(to_bottom,#000_0%,rgb(0_0_0/0.75)_35%,rgb(0_0_0/0.25)_70%,transparent_95%)]"
       />
-      {/* A few filled cells near the top for depth, lined up with the grid and fading with it */}
-      <div
-        aria-hidden
-        className="absolute inset-x-0 top-0 -z-10 h-[70%] [background-position:calc(50%_-_32px)_top] [mask-image:linear-gradient(to_bottom,#000,transparent)]"
-        style={{ backgroundImage: `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='384' height='192'%3E%3Crect x='65' y='1' width='63' height='63' fill='rgb(6,116,74)' fill-opacity='0.07'/%3E%3Crect x='257' y='65' width='63' height='63' fill='rgb(6,116,74)' fill-opacity='0.07'/%3E%3Crect x='129' y='129' width='63' height='63' fill='rgb(6,116,74)' fill-opacity='0.07'/%3E%3Crect x='321' y='129' width='63' height='63' fill='rgb(6,116,74)' fill-opacity='0.07'/%3E%3C/svg%3E")` }}
-      />
-
       <div className="container-x relative flex flex-1 flex-col items-center justify-center pt-[var(--header-space)] pb-16 text-center">
         <h1 className="t-display max-w-5xl text-balance">
           <span className="block overflow-hidden pb-[0.08em]"><span className="a-rise block" style={d(0.15)}>AI-powered software for the</span></span>
