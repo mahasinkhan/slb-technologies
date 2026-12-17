@@ -43,7 +43,7 @@ export function IndustryGrid({ items }: { items: Item[] }) {
                 <li key={o} className="flex items-center gap-2.5"><span aria-hidden className="h-1.5 w-1.5 bg-brand" />{o}</li>
               ))}
             </ul>
-            <a href="/contact" className="group inline-flex h-[47px] items-center gap-2.5 justify-self-start bg-[#14142b] px-6 text-[14px] font-medium text-white transition-colors hover:bg-brand lg:justify-self-end">
+            <a href="/contact" className="group inline-flex h-[47px] items-center gap-2.5 justify-self-start bg-brand px-6 text-[14px] font-medium text-white transition-colors hover:bg-brand-deep lg:justify-self-end">
               Talk to us <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
             </a>
           </div>

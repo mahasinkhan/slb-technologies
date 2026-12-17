@@ -46,7 +46,7 @@ function AgenticVisual() {
             <span className="relative flex h-7 w-7 shrink-0 items-center justify-center border border-line bg-surface"><s.icon className="h-3.5 w-3.5 text-ink" strokeWidth={1.8} /></span>
             <span className="min-w-0 flex-1 truncate text-[13px] text-ink">{s.text}</span>
             <span className="t-label-sm hidden text-ink-soft sm:inline">{s.meta}</span>
-            <span className="flex h-5 w-5 shrink-0 items-center justify-center bg-night"><Check className="h-3 w-3 text-white" strokeWidth={3} /></span>
+            <span className="flex h-5 w-5 shrink-0 items-center justify-center bg-brand-deep"><Check className="h-3 w-3 text-white" strokeWidth={3} /></span>
           </li>
         ))}
       </ol>
@@ -106,7 +106,7 @@ function WhatsAppVisual() {
   return (
     <div className="relative flex items-end justify-center gap-4">
       <div className="w-[270px] shrink-0 border-[6px] border-[#0b1416] bg-[#eef6f9] text-ink shadow-[0_30px_60px_-30px_rgb(0_0_0/0.8)]">
-        <div className="flex items-center gap-2.5 bg-night px-3 py-3 text-white">
+        <div className="flex items-center gap-2.5 bg-brand-deep px-3 py-3 text-white">
           <span className="flex h-8 w-8 items-center justify-center bg-brand text-[11px] font-bold">YB</span>
           <span className="leading-tight">
             <span className="block text-[13px] font-semibold">Your Business</span>
@@ -114,13 +114,13 @@ function WhatsAppVisual() {
           </span>
         </div>
         <div className="space-y-2 px-3 py-4 text-[12.5px] leading-snug">
-          <p className="demo-pop ml-auto max-w-[80%] bg-night px-3 py-2 text-white" style={at(0)}>Hi, do you have a table for 4 tonight?</p>
+          <p className="demo-pop ml-auto max-w-[80%] bg-brand-deep px-3 py-2 text-white" style={at(0)}>Hi, do you have a table for 4 tonight?</p>
           <p className="demo-pop max-w-[85%] border-l-[3px] border-brand bg-white px-3 py-2" style={at(1)}>Yes. We have 7:00pm or 8:30pm. Which would you like?</p>
           <div className="demo-pop grid grid-cols-2 gap-1.5" style={at(2)}>
             <span className="border border-ink/15 bg-white py-1.5 text-center text-[12px] font-semibold text-brand">7:00pm</span>
             <span className="border border-ink/15 bg-white py-1.5 text-center text-[12px] font-semibold text-brand">8:30pm</span>
           </div>
-          <p className="demo-pop ml-auto max-w-[80%] bg-night px-3 py-2 text-white" style={at(3)}>7:00pm please</p>
+          <p className="demo-pop ml-auto max-w-[80%] bg-brand-deep px-3 py-2 text-white" style={at(3)}>7:00pm please</p>
           <div className="demo-pop max-w-[85%] bg-white px-3 py-2.5" style={at(4)}>
             <p className="t-label-sm text-brand">Booking confirmed</p>
             <p className="mt-1 font-semibold">Table for 4, tonight 7:00pm</p>
@@ -160,14 +160,14 @@ function LeadsVisual() {
             <span className="min-w-0"><span className="block truncate font-semibold">{r.name}</span><span className="block text-[11px] text-ink-soft">{r.sector}</span></span>
             <span className="flex items-center gap-2"><span className="h-1.5 flex-1 bg-line"><span className="block h-full origin-left bg-brand [animation:bar-grow_1s_var(--ease-out)_both]" style={{ width: `${r.score}%`, animationDelay: `${0.6 + k * 0.18}s` }} /></span><span className="w-6 text-right font-semibold tabular-nums">{r.score}</span></span>
             <span className="hidden truncate text-ink-soft sm:block">{r.signal}</span>
-            <span className={cn("t-label-sm justify-self-start px-1.5 py-0.5", r.status === "Meeting" ? "bg-brand text-white" : r.status === "Replied" ? "bg-night text-white" : "bg-surface text-ink")}>{r.status}</span>
+            <span className={cn("t-label-sm justify-self-start px-1.5 py-0.5", r.status === "Meeting" ? "bg-brand text-white" : r.status === "Replied" ? "bg-brand-deep text-white" : "bg-surface text-ink")}>{r.status}</span>
           </li>
         ))}
       </ul>
       <div className="demo-pop flex items-center gap-2 px-4 py-4" style={at(4)}>
         {[{ i: Mail, t: "Email" }, { i: Globe, t: "LinkedIn" }, { i: Mail, t: "Follow-up" }, { i: Calendar, t: "Meeting" }].map((s, k) => (
           <span key={s.t} className="flex flex-1 items-center gap-2">
-            <span className={cn("flex h-7 w-7 shrink-0 items-center justify-center", k === 3 ? "bg-brand text-white" : "bg-night text-white")}><s.i className="h-3.5 w-3.5" /></span>
+            <span className={cn("flex h-7 w-7 shrink-0 items-center justify-center", k === 3 ? "bg-brand text-white" : "bg-brand-deep text-white")}><s.i className="h-3.5 w-3.5" /></span>
             <span className="t-label-sm hidden text-ink-soft md:inline">{s.t}</span>
             {k < 3 && <span aria-hidden className="h-px flex-1 bg-line" />}
           </span>
@@ -187,7 +187,7 @@ function WebVisual() {
         <span className="flex-1 truncate border border-line bg-white px-3 py-1 text-[11.5px] text-ink-soft">app.yourcompany.com/dashboard</span>
       </div>
       <div className="grid grid-cols-[44px_1fr] sm:grid-cols-[150px_1fr]">
-        <nav className="border-r border-line bg-night py-3 text-white/70">
+        <nav className="border-r border-line bg-brand-deep py-3 text-white/70">
           {[LayoutDashboard, Users, Package, FileText, Settings].map((I, k) => (
             <span key={k} className={cn("flex items-center gap-2.5 px-3 py-2 text-[12px]", k === 0 && "bg-white/10 text-white")}>
               <I className="h-4 w-4 shrink-0" strokeWidth={1.8} />
@@ -220,7 +220,7 @@ function WebVisual() {
 function MobileVisual() {
   const Phone = ({ children, className, style }: { children: React.ReactNode; className?: string; style?: React.CSSProperties }) => (
     <div className={cn("w-[210px] shrink-0 border-[6px] border-[#0b1416] bg-white text-ink shadow-[0_30px_60px_-30px_rgb(0_0_0/0.8)]", className)} style={style}>
-      <div className="flex justify-between bg-white px-3 pt-2 text-[10px] font-semibold"><span>9:41</span><span className="flex gap-1" aria-hidden><span className="h-2 w-3 bg-night" /><span className="h-2 w-2 bg-night" /></span></div>
+      <div className="flex justify-between bg-white px-3 pt-2 text-[10px] font-semibold"><span>9:41</span><span className="flex gap-1" aria-hidden><span className="h-2 w-3 bg-brand-deep" /><span className="h-2 w-2 bg-brand-deep" /></span></div>
       {children}
     </div>
   );
@@ -250,7 +250,7 @@ function MobileVisual() {
           <ol className="mt-4 space-y-3">
             {["Order placed", "Preparing", "Out for delivery", "Delivered"].map((t, k) => (
               <li key={t} className="flex items-center gap-2.5 text-[12px]">
-                <span className={cn("flex h-5 w-5 items-center justify-center", k < 2 ? "bg-night text-white" : k === 2 ? "bg-brand text-white" : "border border-line")}>{k < 2 && <Check className="h-3 w-3" strokeWidth={3} />}{k === 2 && <MapPin className="h-3 w-3" />}</span>
+                <span className={cn("flex h-5 w-5 items-center justify-center", k < 2 ? "bg-brand-deep text-white" : k === 2 ? "bg-brand text-white" : "border border-line")}>{k < 2 && <Check className="h-3 w-3" strokeWidth={3} />}{k === 2 && <MapPin className="h-3 w-3" />}</span>
                 <span className={k > 2 ? "text-ink-soft" : "font-semibold"}>{t}</span>
               </li>
             ))}
@@ -284,7 +284,7 @@ function CrmVisual() {
                   <p className="truncate text-[12px] font-semibold">{n}</p>
                   <p className="mt-1 flex items-center justify-between text-[11.5px]">
                     <span className="font-semibold tabular-nums">{v}</span>
-                    <span className="flex h-5 w-5 items-center justify-center bg-night text-[9px] font-bold text-white">{n.split(" ").map((w) => w[0]).slice(0, 2).join("")}</span>
+                    <span className="flex h-5 w-5 items-center justify-center bg-brand-deep text-[9px] font-bold text-white">{n.split(" ").map((w) => w[0]).slice(0, 2).join("")}</span>
                   </p>
                 </div>
               ))}
@@ -340,15 +340,15 @@ const visuals: Record<ServiceVisualKey, () => React.ReactNode> = {
   web: WebVisual, mobile: MobileVisual, crm: CrmVisual, seo: SeoVisual,
 };
 
-// The framed panel used on service pages: charcoal stage, dot grid, red corner block.
+// The framed panel used on service pages: light stage, dot grid, red corner block.
 export function ServiceVisual({ kind, caption = true }: { kind: ServiceVisualKey; caption?: boolean }) {
   const V = visuals[kind];
   return (
-    <div className="relative overflow-hidden bg-[#0e2328] p-5 sm:p-9">
-      <div aria-hidden className="absolute inset-0 opacity-50 [background-image:radial-gradient(rgb(255_255_255/0.12)_1px,transparent_1px)] [background-size:22px_22px]" />
+    <div className="relative overflow-hidden border border-line bg-[#e6f1f5] p-5 sm:p-9">
+      <div aria-hidden className="absolute inset-0 [background-image:radial-gradient(rgb(12_40_46/0.10)_1px,transparent_1px)] [background-size:22px_22px]" />
       <div aria-hidden className="absolute top-0 right-0 h-20 w-20 bg-brand sm:h-24 sm:w-24" />
       <div className="relative"><V /></div>
-      {caption && <p className="t-label-sm relative mt-5 text-center text-white/45">Example interface</p>}
+      {caption && <p className="t-label-sm relative mt-5 text-center text-muted">Example interface</p>}
     </div>
   );
 }

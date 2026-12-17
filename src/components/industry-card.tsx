@@ -10,7 +10,7 @@ export function IndustryCard({ industry, soft }: { industry: IndustryLink; servi
   if (soft) {
     return (
       <a href={industryHref(industry.slug)} className="group flex h-full flex-col border border-transparent bg-[#f4f5f8] p-7 transition-all duration-300 hover:border-[#d9d9e6] hover:bg-white hover:shadow-[0_18px_40px_-24px_rgb(20_20_43/0.35)]">
-        <span className="flex h-11 w-11 items-center justify-center bg-white text-brand transition-colors duration-300 group-hover:bg-brand group-hover:text-white">
+        <span className="flex h-11 w-11 items-center justify-center bg-white text-brand transition-colors duration-300 group-hover:bg-brand-deep group-hover:text-white">
           <Icon className="h-5 w-5" strokeWidth={1.7} />
         </span>
         <p className="mt-10 text-[21px] leading-snug font-semibold tracking-[-0.01em] text-[#14142b]">{industry.name}</p>
@@ -25,7 +25,7 @@ export function IndustryCard({ industry, soft }: { industry: IndustryLink; servi
   return (
     <a href={industryHref(industry.slug)} className="bar-hover group flex h-full flex-col bg-white p-[26px] transition-colors duration-300 hover:bg-surface">
       <div className="flex items-start justify-between">
-        <span className="flex h-12 w-12 items-center justify-center bg-surface text-brand transition-colors duration-300 group-hover:bg-brand group-hover:text-white">
+        <span className="flex h-12 w-12 items-center justify-center bg-surface text-brand transition-colors duration-300 group-hover:bg-brand-deep group-hover:text-white">
           <Icon className="h-5 w-5" strokeWidth={1.7} />
         </span>
         <ArrowUpRight className="h-5 w-5 text-ink/25 transition-all duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-brand" />

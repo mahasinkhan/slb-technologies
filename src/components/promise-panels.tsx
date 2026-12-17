@@ -8,7 +8,7 @@ export type PromiseItem = { title: string; body: string };
 const fills = [
   "bg-[linear-gradient(160deg,#2b6fe8_0%,#8a8fd8_55%,#d9a6bf_100%)]",
   "bg-[linear-gradient(160deg,#0f5d69_0%,#4b97a2_55%,#b9dfe6_100%)]",
-  "bg-[linear-gradient(160deg,#1a1060_0%,#534ed3_55%,#a89cf0_100%)]",
+  "bg-[linear-gradient(160deg,#3a2f9e_0%,#534ed3_55%,#a89cf0_100%)]",
   "bg-[linear-gradient(160deg,#0c5cdc_0%,#5b91ff_55%,#bfd3ff_100%)]",
   "bg-[linear-gradient(160deg,#17707f_0%,#6fb7c4_55%,#e0b8c8_100%)]",
 ];

@@ -39,13 +39,13 @@ export function Industries() {
         </div>
 
         <Reveal className="mt-8">
-          <div className="flex flex-col gap-6 bg-night px-[26px] py-8 text-white sm:flex-row sm:items-center sm:justify-between md:px-10">
+          <div className="flex flex-col gap-6 bg-surface px-[26px] py-8 text-ink sm:flex-row sm:items-center sm:justify-between md:px-10">
             <div>
               <p className="t-h3">Don&apos;t see your industry?</p>
-              <p className="mt-1 text-white/70">The same building blocks adapt to any sector.</p>
+              <p className="mt-1 text-ink-soft">The same building blocks adapt to any sector.</p>
             </div>
             <div className="flex shrink-0 flex-wrap gap-3">
-              <a href="/contact" className="btn btn-outline-light">Talk to us</a>
+              <a href="/contact" className="btn btn-outline">Talk to us</a>
               <a href="/industries" className="btn btn-primary">All industries <ArrowRight className="arrow h-4 w-4" /></a>
             </div>
           </div>

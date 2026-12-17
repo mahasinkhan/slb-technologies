@@ -127,18 +127,18 @@ export default function ServicesPage() {
         ))}
 
         {/* Supporting expertise */}
-        <section className="bg-night py-12 text-white md:py-16">
+        <section className="bg-surface py-12 text-ink md:py-16">
           <div className="container-x grid gap-10 lg:grid-cols-[1fr_2fr]">
             <Reveal>
               <h2 className="t-h1">Everything around it.</h2>
-              <p className="t-body-lg mt-4 text-white/70">The engineering, cloud, security and support that keep the main services running well.</p>
+              <p className="t-body-lg mt-4 text-ink-soft">The engineering, cloud, security and support that keep the main services running well.</p>
             </Reveal>
-            <ul className="grid gap-px bg-white/10 sm:grid-cols-2">
+            <ul className="grid gap-px bg-line sm:grid-cols-2">
               {alsoOffered.map((s) => (
-                <li key={s.title} className="flex items-start justify-between gap-4 bg-night p-6">
+                <li key={s.title} className="flex items-start justify-between gap-4 bg-surface p-6">
                   <span>
                     <span className="block text-[16px] font-semibold">{s.title}</span>
-                    <span className="t-body-sm mt-1 block text-white/60">{s.body}</span>
+                    <span className="t-body-sm mt-1 block text-ink-soft">{s.body}</span>
                   </span>
                 </li>
               ))}

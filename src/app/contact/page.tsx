@@ -42,14 +42,14 @@ export default async function ContactPage({ searchParams }: Props) {
     <>
       <Navbar />
       <main id="top">
-        <section className="relative -mt-(--header-space) overflow-hidden bg-night pt-[calc(var(--header-space)+3rem)] pb-28 text-white md:pt-[calc(var(--header-space)+4.5rem)] md:pb-36">
-          <div aria-hidden className="pointer-events-none absolute inset-0 [background-image:radial-gradient(rgb(255_255_255/0.08)_1px,transparent_1px)] [background-size:26px_26px] [mask-image:linear-gradient(to_right,transparent,#000_75%)]" />
+        <section className="relative -mt-(--header-space) overflow-hidden bg-surface pt-[calc(var(--header-space)+3rem)] pb-28 text-ink md:pt-[calc(var(--header-space)+4.5rem)] md:pb-36">
+          <div aria-hidden className="pointer-events-none absolute inset-0 [background-image:radial-gradient(rgb(12_40_46/0.09)_1px,transparent_1px)] [background-size:26px_26px] [mask-image:linear-gradient(to_right,transparent,#000_75%)]" />
           <div className="container-x relative">
             <h1 className="t-display max-w-3xl">
               <span className="block overflow-hidden pb-[0.08em]"><span className="a-rise block">Book a</span></span>
               <span className="block overflow-hidden pb-[0.08em]"><span className="a-rise block text-brand" style={{ animationDelay: "0.1s" }}>consultation.</span></span>
             </h1>
-            <p className="a-fade-up t-body-lg mt-6 max-w-xl text-white/75" style={{ animationDelay: "0.25s" }}>A free 30-minute call with an engineer about what you want to build. No obligation, and a clear plan at the end.</p>
+            <p className="a-fade-up t-body-lg mt-6 max-w-xl text-ink-soft" style={{ animationDelay: "0.25s" }}>A free 30-minute call with an engineer about what you want to build. No obligation, and a clear plan at the end.</p>
           </div>
         </section>
 

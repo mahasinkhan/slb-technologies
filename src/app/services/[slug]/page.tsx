@@ -77,9 +77,9 @@ function Capabilities({ s }: { s: Service }) {
         <SectionHeading title={heading} />
         <div className="mt-8 grid gap-px border border-line bg-line md:grid-cols-2 lg:grid-cols-4">
           <Reveal className="md:col-span-2 lg:row-span-2">
-            <div className="relative flex h-full min-h-[320px] flex-col overflow-hidden bg-night p-[26px] text-white md:p-10">
-              <div aria-hidden className="absolute -top-20 -right-20 h-56 w-56 border-[28px] border-brand" />
-              <span className="t-label-sm text-sky">01 / Core capability</span>
+            <div className="relative flex h-full min-h-[320px] flex-col overflow-hidden bg-brand p-[26px] text-white md:p-10">
+              <div aria-hidden className="absolute -top-20 -right-20 h-56 w-56 border-[28px] border-white/15" />
+              <span className="t-label-sm text-white/80">01 / Core capability</span>
               <h3 className="t-h2 relative mt-auto max-w-md pt-16">{lead.title}</h3>
               <p className="t-body-lg relative mt-4 max-w-md text-white/75">{lead.body}</p>
             </div>
@@ -113,10 +113,10 @@ function Capabilities({ s }: { s: Service }) {
       <div className="mt-8 grid gap-px border border-line bg-line sm:grid-cols-2 lg:grid-cols-3">
         {s.capabilities.map((c, i) => (
           <Reveal key={c.title} delay={(i % 3) * 0.06} className="h-full">
-            <div className="bar-hover group flex h-full flex-col bg-white p-[26px] transition-colors duration-300 hover:bg-night md:p-8">
-              <span className="flex h-11 w-11 items-center justify-center bg-surface text-[13px] font-bold text-brand transition-colors duration-300 group-hover:bg-brand group-hover:text-white">{String(i + 1).padStart(2, "0")}</span>
-              <h3 className="mt-8 text-[19px] leading-snug font-semibold text-ink transition-colors duration-300 group-hover:text-white">{c.title}</h3>
-              <p className="mt-2 text-[15px] leading-[25px] text-ink-soft transition-colors duration-300 group-hover:text-white/70">{c.body}</p>
+            <div className="bar-hover group flex h-full flex-col bg-white p-[26px] transition-colors duration-300 hover:bg-surface md:p-8">
+              <span className="flex h-11 w-11 items-center justify-center bg-surface text-[13px] font-bold text-brand transition-colors duration-300 group-hover:bg-brand-deep group-hover:text-white">{String(i + 1).padStart(2, "0")}</span>
+              <h3 className="mt-8 text-[19px] leading-snug font-semibold text-ink transition-colors duration-300 group-hover:text-brand">{c.title}</h3>
+              <p className="mt-2 text-[15px] leading-[25px] text-ink-soft transition-colors duration-300">{c.body}</p>
             </div>
           </Reveal>
         ))}
@@ -204,16 +204,16 @@ export default async function ServicePage({ params }: Props) {
         </section>
 
         {/* Process on a dark band with a tick ruler */}
-        <section className="bg-night py-12 text-white md:py-16">
+        <section className="bg-surface py-12 text-ink md:py-16">
           <div className="container-x">
-            <SectionHeading light title="From first call to live." />
-            <TickRuler light className="mt-8" />
-            <ol className="mt-8 grid gap-px bg-white/10 sm:grid-cols-2 lg:grid-cols-4">
+            <SectionHeading title="From first call to live." />
+            <TickRuler className="mt-8" />
+            <ol className="mt-8 grid gap-px bg-line sm:grid-cols-2 lg:grid-cols-4">
               {s.process.map((p, k) => (
-                <li key={p.title} className="bg-night py-6 pr-6 sm:pl-6 sm:first:pl-0 lg:pr-8">
-                  <span className="t-label-sm text-white/45">Step {String(k + 1).padStart(2, "0")}</span>
+                <li key={p.title} className="bg-surface py-6 pr-6 sm:pl-6 sm:first:pl-0 lg:pr-8">
+                  <span className="t-label-sm text-muted">Step {String(k + 1).padStart(2, "0")}</span>
                   <p className="mt-4 text-[20px] font-semibold">{p.title}</p>
-                  <p className="t-body-sm mt-2 text-white/65">{p.body}</p>
+                  <p className="t-body-sm mt-2 text-ink-soft">{p.body}</p>
                 </li>
               ))}
             </ol>
@@ -316,13 +316,13 @@ export default async function ServicePage({ params }: Props) {
                 const RI = servicePageIcons[r.icon];
                 return (
                   <li key={r.slug}>
-                    <Link href={serviceHref(r.slug)} className="bar-hover group flex h-full flex-col bg-white p-[26px] transition-colors hover:bg-night">
+                    <Link href={serviceHref(r.slug)} className="bar-hover group flex h-full flex-col bg-white p-[26px] transition-colors hover:bg-surface">
                       <div className="flex items-start justify-between">
-                        <span className="flex h-11 w-11 items-center justify-center bg-surface text-brand transition-colors group-hover:bg-brand group-hover:text-white"><RI className="h-5 w-5" strokeWidth={1.8} /></span>
-                        <ArrowUpRight className="h-5 w-5 text-ink/25 transition-colors group-hover:text-white" />
+                        <span className="flex h-11 w-11 items-center justify-center bg-surface text-brand transition-colors group-hover:bg-brand-deep group-hover:text-white"><RI className="h-5 w-5" strokeWidth={1.8} /></span>
+                        <ArrowUpRight className="h-5 w-5 text-ink/25 transition-colors group-hover:text-brand" />
                       </div>
-                      <p className="mt-8 text-[20px] font-semibold text-ink transition-colors group-hover:text-white">{r.name}</p>
-                      <p className="t-body-sm mt-1.5 text-ink-soft transition-colors group-hover:text-white/70">{r.short}</p>
+                      <p className="mt-8 text-[20px] font-semibold text-ink transition-colors group-hover:text-brand">{r.name}</p>
+                      <p className="t-body-sm mt-1.5 text-ink-soft transition-colors">{r.short}</p>
                     </Link>
                   </li>
                 );

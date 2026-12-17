@@ -32,7 +32,7 @@ export function ShowcaseVideo({ src, label, className, cover = false, focus = "5
   };
 
   return (
-    <figure className={cn("group relative overflow-hidden bg-night", className)} style={!cover && ratio ? { aspectRatio: ratio } : undefined}>
+    <figure className={cn("group relative overflow-hidden bg-surface", className)} style={!cover && ratio ? { aspectRatio: ratio } : undefined}>
       <video
         ref={ref}
         src={src}

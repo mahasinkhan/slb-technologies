@@ -152,14 +152,14 @@ export default async function IndustryPage({ params }: Props) {
         {/* How it works */}
         <section className="pb-10 md:pb-14">
           <div className="container-wide">
-            <div className="bg-[#0b1a1e] px-6 py-12 text-white sm:px-10 md:px-16 md:py-14 lg:px-20">
+            <div className="bg-surface px-6 py-12 text-ink sm:px-10 md:px-16 md:py-14 lg:px-20">
               <h2 className="text-[clamp(1.6rem,2.4vw,2.4rem)] leading-[1.2] font-bold tracking-[-0.01em]">From first message to done.</h2>
-              <ol className="mt-10 grid gap-px bg-white/15 sm:grid-cols-2 lg:grid-cols-4">
+              <ol className="mt-10 grid gap-px bg-line sm:grid-cols-2 lg:grid-cols-4">
                 {detail.flow.map((f, k) => (
-                  <li key={f.title} className="bg-[#0b1a1e] py-6 pr-6 sm:p-7 sm:first:pl-0">
-                    <span className="text-[40px] leading-none font-semibold tracking-[-0.04em] text-sky">{String(k + 1).padStart(2, "0")}</span>
+                  <li key={f.title} className="bg-surface py-6 pr-6 sm:p-7 sm:first:pl-0">
+                    <span className="text-[40px] leading-none font-semibold tracking-[-0.04em] text-brand">{String(k + 1).padStart(2, "0")}</span>
                     <p className="mt-6 text-[18px] font-semibold">{f.title}</p>
-                    <p className="mt-2 text-[15px] leading-[1.55] text-white/65">{f.body}</p>
+                    <p className="mt-2 text-[15px] leading-[1.55] text-ink-soft">{f.body}</p>
                   </li>
                 ))}
               </ol>
@@ -174,7 +174,7 @@ export default async function IndustryPage({ params }: Props) {
               <Reveal>
                 <h2 className="text-[clamp(1.6rem,2.4vw,2.4rem)] leading-[1.2] font-bold tracking-[-0.01em] text-[#14142b]">Safe, accountable AI for {detail.audience}.</h2>
                 <p className="mt-5 max-w-lg text-[18px] leading-[1.5] font-light text-ink-soft">Every AI feature we ship is tested before launch, works within clear limits and hands over to your people when it matters.</p>
-                <Link href={`/contact?industry=${industry.slug}`} className="group mt-8 inline-flex h-[47px] items-center gap-2.5 bg-[#14142b] px-6 text-[14px] font-medium text-white transition-colors hover:bg-brand">
+                <Link href={`/contact?industry=${industry.slug}`} className="group mt-8 inline-flex h-[47px] items-center gap-2.5 bg-brand px-6 text-[14px] font-medium text-white transition-colors hover:bg-brand-deep">
                   Book a consultation <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
                 </Link>
               </Reveal>

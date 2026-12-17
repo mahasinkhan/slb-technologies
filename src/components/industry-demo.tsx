@@ -19,7 +19,7 @@ export function IndustryDemo({ demo, audience, bare }: { demo: IndustryDetail["d
   const Icon = meta.icon;
   const at = (k: number) => ({ animationDelay: `${0.6 + k * 0.55}s` });
   return (
-    <div className={cn("relative", bare ? "" : "bg-night p-5 sm:p-10")}>
+    <div className={cn("relative", bare ? "" : "border border-line bg-[#e6f1f5] p-5 sm:p-10")}>
       {!bare && <div aria-hidden className="absolute top-0 right-0 h-24 w-24 bg-brand" />}
       <figure className="relative mx-auto max-w-[460px] bg-white p-5 shadow-[0_30px_60px_-30px_rgb(0_0_0/0.7)]">
         <figcaption className="flex items-center justify-between gap-3 border-b border-line pb-4">
@@ -41,7 +41,7 @@ export function IndustryDemo({ demo, audience, bare }: { demo: IndustryDetail["d
         <div className="space-y-3 py-5">
           {demo.lines.map((l, k) => (
             <div key={k} className={cn("demo-pop flex", l.from === "ai" ? "justify-start" : "justify-end")} style={at(k)}>
-              <p className={cn("max-w-[86%] px-4 py-3 text-[14px] leading-snug", l.from === "ai" ? "border-l-[3px] border-brand bg-surface text-ink" : "bg-night text-white")}>{l.text}</p>
+              <p className={cn("max-w-[86%] px-4 py-3 text-[14px] leading-snug", l.from === "ai" ? "border-l-[3px] border-brand bg-surface text-ink" : "bg-brand-deep text-white")}>{l.text}</p>
             </div>
           ))}
         </div>
