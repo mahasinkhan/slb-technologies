@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Navbar } from "@/components/navbar";
+import { Showreel } from "@/components/sections/showreel";
 import { PageHero } from "@/components/page-hero";
 import { Footer } from "@/components/footer";
 import { IndustryGrid } from "@/components/industry-grid";
@@ -37,6 +38,13 @@ export default function IndustriesPage() {
             { key: "property", label: "Property & industry", title: ["Sites, properties and", "supply chains, connected."], body: "Lead replies, viewings, tenders, quotes and delivery updates handled automatically and logged for your team.", cta: { label: "Explore construction", href: "/industries/construction" } },
             { key: "services", label: "Services & commerce", title: ["Client work, faster", "and fully accountable."], body: "Onboarding, intake, admissions and customer service for finance, legal, education, retail and automotive.", cta: { label: "Explore financial services", href: "/industries/financial-services" } },
           ]}
+        />
+
+        <Showreel
+          wide
+          className="mb-10 md:mb-14"
+          title={<>One team, <span className="text-brand">every industry.</span></>}
+          body="The same team designs, builds and runs AI agents and software for hospitals, hotels, building sites, banks and more."
         />
 
         <section className="pb-10 md:pb-14">
