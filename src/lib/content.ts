@@ -29,40 +29,41 @@ export const heroImage = {
 };
 
 export const nav = [
-  { label: "Services", href: "#services" },
+  { label: "Services", href: "/services" },
   { label: "Solutions", href: "#solutions" },
   { label: "Products", href: "#products" },
   { label: "How we work", href: "#approach" },
   { label: "FAQ", href: "#faq" },
 ];
 
+// Solutions: who we build software for. `services` are service page slugs (src/lib/services.ts).
 export const audiences = [
   {
     key: "startups",
-    tab: "Founders & Startups",
-    title: "From idea to launch, without the guesswork",
-    body: "We turn an idea into a working product quickly \u2014 designed, built and launched by one senior team, with AI where it genuinely helps.",
-    points: ["MVP in weeks, not quarters", "Design, build and launch under one roof", "You own the code from day one"],
+    tab: "Startups",
+    title: "Launch your product",
+    body: "From idea to a working web or mobile product: scoped, designed, built and launched, with AI where it genuinely helps.",
+    points: ["MVP scoped, designed and built", "Web and mobile from one codebase", "You own the code from day one"],
+    services: ["web-applications", "mobile-apps", "agentic-ai"],
     cta: "Plan my product",
-    visual: "bars",
+  },
+  {
+    key: "growing",
+    tab: "Growing businesses",
+    title: "Automate and scale operations",
+    body: "Replace spreadsheets and manual follow-up with a CRM, automation and AI agents connected to the tools you already use.",
+    points: ["CRM built around your sales process", "WhatsApp and voice automation", "More qualified leads from AI and SEO"],
+    services: ["crm", "whatsapp-automation", "ai-lead-generation", "seo"],
+    cta: "Automate my operations",
   },
   {
     key: "enterprise",
     tab: "Enterprises",
     title: "Modernise with AI, safely",
-    body: "We add AI agents, automation and new platforms to the systems you already run \u2014 with verification, audit trails and security built in.",
+    body: "AI agents, automation and new platforms added to the systems you already run, with verification, audit trails and security built in.",
     points: ["AI agents with guardrails and review", "Integrations with your existing stack", "Security and data protection by design"],
-    cta: "Talk to an engineer",
-    visual: "nodes",
-  },
-  {
-    key: "education",
-    tab: "Education Providers",
-    title: "Learning platforms that scale",
-    body: "The team behind TrainifyHUB builds learning management, online exams and certification for training providers of every size.",
-    points: ["LMS, assessments and certificates", "Built on our proven TrainifyHUB platform", "Reporting your auditors will like"],
-    cta: "See TrainifyHUB",
-    visual: "rings",
+    services: ["agentic-ai", "ai-voice-agents", "web-applications"],
+    cta: "Book a consultation",
   },
 ] as const;
 
@@ -70,20 +71,35 @@ export const products = [
   {
     name: "TrainifyHUB",
     kind: "Learning platform",
-    body: "A full learning management system for UK training providers: courses, learners, progress tracking and certification in one place.",
+    status: "Live",
+    body: "A full learning management system for training providers: courses, learners, progress tracking and certification in one place.",
+    points: ["Courses and learner records", "Progress tracking", "Certificates on completion"],
     href: "https://trainifyhub.co.uk",
+    domain: "trainifyhub.co.uk",
   },
   {
-    name: "Exam Portal",
-    kind: "Assessment SaaS",
-    body: "A multi-tenant online examination platform with question banks, timed tests, results and analytics.",
-    href: "#contact",
+    name: "Assessora",
+    kind: "Remote examination",
+    status: "Live",
+    body: "Secure online examinations, fully invigilated. Runs assessments end to end and monitors exams delivered on awarding-body portals.",
+    points: ["Browser-based monitoring, nothing to install", "Optional locked-down desktop app", "Timestamped audit trail for reviewers"],
+    href: "https://assessora.slbrothers.co.uk",
+    domain: "assessora.slbrothers.co.uk",
+  },
+  {
+    name: "SnapSearch",
+    kind: "U-CAP search engine",
+    status: "In development",
+    body: "Find accredited training, compared and ranked. Natural-language search across UK training providers, ranked by checked accreditation data, not reviews or paid placement.",
+    points: ["Verified against official registers", "Expired accreditations filtered out", "Price, dates and location side by side"],
+    href: "https://snapsearch.uk",
+    domain: "snapsearch.uk",
   },
 ];
 
 export const facts = [
   { value: "3", label: "Specialist divisions", note: "Education, AI & Software, Research" },
-  { value: "4", label: "AI services", note: "Agents, voice, WhatsApp, lead generation" },
+  { value: "3", label: "Own platforms", note: "TrainifyHUB, Assessora, SnapSearch" },
   { value: "2025", label: "Founded in London", note: "Great Portland Street, W1W" },
 ];
 
@@ -181,6 +197,6 @@ export const itServices = [
   { icon: "data", title: "Data & Integrations", body: "APIs, payments and pipelines that connect your systems." },
   { icon: "design", title: "UI/UX Design", body: "Product design and design systems your users enjoy." },
   { icon: "support", title: "Support & Maintenance", body: "Monitoring, updates and improvements after launch." },
-  { icon: "team", title: "Dedicated Teams", body: "Senior engineers who join your team for as long as you need." },
+  { icon: "team", title: "Dedicated Teams", body: "Engineers who join your team for as long as you need." },
   { icon: "ecommerce", title: "E-commerce", body: "Online stores, marketplaces and checkout that convert." },
 ] as const;

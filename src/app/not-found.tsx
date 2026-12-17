@@ -3,11 +3,11 @@ import { Logo } from "@/components/logo";
 
 export default function NotFound() {
   return (
-    <main className="bg-grid flex min-h-screen flex-col items-center justify-center px-6 text-center">
-      <Logo height={52} />
-      <p className="mt-10 font-mono text-sm text-brand-700">404</p>
-      <h1 className="mt-2 text-4xl font-semibold tracking-[-0.03em]">This page could not be found.</h1>
-      <Link href="/" className="mt-8 inline-flex h-11 items-center btn-mint rounded-full px-5 text-sm font-medium">Back to home</Link>
+    <main className="flex min-h-screen flex-col items-center justify-center bg-surface px-6 text-center">
+      <Logo height={48} />
+      <p className="mt-14 text-[120px] leading-none font-semibold tracking-[-0.05em] text-brand">404</p>
+      <h1 className="t-h2 mt-4 text-ink">This page could not be found.</h1>
+      <Link href="/" className="btn btn-primary mt-10">Back to home</Link>
     </main>
   );
 }
